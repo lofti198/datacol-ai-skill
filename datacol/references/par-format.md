@@ -1,0 +1,162 @@
+# .par format reference
+
+A `.par` file is XML, UTF-8 (usually with BOM), root `RunningCampaignSettingsParser` with `xsd`/`xsi` namespace declarations. Booleans are `true`/`false`. Lists are written as repeated `<string>` children. Empty values are self-closing tags (`<ProxyList />`). Keep every element: Datacol deserializes the whole structure.
+
+Open `examples/example.par` next to this file to see every node in context.
+
+## Common building blocks
+
+### Match rules (used for link pages, data pages, link filter, field values)
+
+```xml
+<PageUrlToGatherDataFromMatchRules>
+  <ExistStrings><string>/product/</string></ExistStrings>
+  <ExistStringsAllMustBe>false</ExistStringsAllMustBe>   <!-- false: any of ExistStrings is enough -->
+  <NotExistStrings><string>.jpg</string><string>/cart</string></NotExistStrings>
+  <NotExistStringsAllMust>true</NotExistStringsAllMust>
+  <isRegex>false</isRegex>                                <!-- true: strings are regexes -->
+</PageUrlToGatherDataFromMatchRules>
+```
+
+Empty `ExistStrings` means "any URL". `NotExistStrings` excludes URLs containing any listed string.
+
+### Replace
+
+```xml
+<Replace>
+  <Source>&amp;nbsp;</Source>
+  <Dest>%SPACE%</Dest>      <!-- %SPACE% = one space; empty Dest = delete -->
+  <IsRegex>false</IsRegex>
+  <Active>true</Active>
+</Replace>
+```
+
+Used in `FieldReplaces` (one field), `GlobalReplacesAfterDataGather` (all fields), `AfterLoadGlobalReplaces` (raw page code after loading).
+
+## Top level
+
+| Node | Meaning |
+|---|---|
+| `WaitingTime` | Pause between requests in one thread, ms |
+| `ThreadNumber` | Parallel threads. Lower it (1-3) for sites that block |
+| `settingsFileFullPath` | Filled by Datacol, leave empty |
+
+## loaderSetting (page loading)
+
+| Node | Meaning / typical values |
+|---|---|
+| `LoaderType` | `STANDARD` (HTTP), `BROWSER` (built-in Chromium), `PLUGIN` (C# load plugin). Seen in real campaigns; check the UI if unsure |
+| `UseCefsharpAsLoader` | `true` = use the built-in Chromium (CefSharp) browser engine |
+| `DisableImages`, `DisableJavascript` | Browser options. Keep JS on for modern sites |
+| `ShowBrowserForm` | Show the browser window while parsing (useful for debugging) |
+| `BrowserApplicationWaitTimeout` | Seconds to wait for the browser page |
+| `ConnectTimeout` | Seconds for HTTP connect |
+| `LoadNumber` | Load attempts per page |
+| `CachePages`, `CacheFolderPath` | Save loaded pages to a local cache |
+| `UserAgents`, `UserAgentUsingOrder` | List of UA strings, `RANDOM` or in order |
+| `HttpHeaders` | Extra request headers |
+| `HttpCodesSuccess` | HTTP codes treated as success besides 200. Careful: adding 403/429 here makes block pages count as normal pages |
+| `HandleCookies`, `SaveCookiesToFile`, `CookiesSavePath` | Cookie handling |
+| `AuthMode`, `AuthCookies` | Login handling (`no` when not needed) |
+| `UseProxy`, `ProxySourceOption`, `ProxyList`, `ProxyFilePath`, `GetProxyMode` | Proxies. List format one per line, usually `host:port` or `host:port:login:password` |
+| `RunScenario`, `ScenarioBlockList` | Browser scenario: scroll, click, wait, type. See below |
+| `AfterLoadGlobalReplaces` | Replaces applied to the raw page code right after loading |
+| `LoaderEncoding` | Force page encoding if text is garbled |
+| `LoaderDynamicPluginEngineSetting` | Plugins used by the loader (same five as campaign level) |
+
+### Browser scenario block
+
+```xml
+<ActionBlockSetting>
+  <Name>scroll data</Name>
+  <actionSettingList>
+    <BrowserActionSettingBase xsi:type="ScrollBrowserSettingBase">
+      <Name>SCROLL</Name><browserActionType>SCROLL</browserActionType>
+      <Iterative>false</Iterative><Xpath /><ScrollAttempts>3</ScrollAttempts>
+    </BrowserActionSettingBase>
+  </actionSettingList>
+  <executionConditionSettingList>
+    <!-- run the block only while the number of matching elements keeps changing -->
+    <ExecutionConditionUnitSettingBase xsi:type="WebElementCountDifferenceConditionUnitSetting">
+      <Name>DATA_ELEMENT_COUNT_DIFFERENCE</Name><type>WEB_ELEMENT_COUNT_DIFFERENCE</type>
+      <On>true</On><Xpath>//span[@itemprop='name']</Xpath><Positive>true</Positive>
+    </ExecutionConditionUnitSettingBase>
+  </executionConditionSettingList>
+  <On>true</On><CriticalBlock>false</CriticalBlock>
+  <PauseAfterExecution>3000</PauseAfterExecution><RandomDeviationRadius>1000</RandomDeviationRadius>
+</ActionBlockSetting>
+```
+
+Other action and condition types exist (click, input, wait for element). Build them in the Datacol UI and copy the XML if you need the exact type names.
+
+## dns (link collection)
+
+| Node | Meaning |
+|---|---|
+| `StartingUrlsList` | Start URLs |
+| `GetStartingUrlsFromFileOrList` | `UrlFromList` or from file (`StartingUrlsFilePath`) |
+| `GenerateStartingUrls`, `StartingUrlsUseFormula`, `FormulaForStaringUrlGeneration` | Generate start URLs by formula (page numbers, search terms) |
+| `Depth` | Link depth from start pages |
+| `PageUrlToGatherLinksFromMatchRules`, `PageCodeToGatherLinksFromMatchRules` | On which pages (by URL / by page code) to collect links |
+| `GatherLinksMode` | `in` = same site only |
+| `GatherLinksAreaXPathes` | XPaths of link areas or links themselves. Empty = whole page |
+| `GatherLinksAreaRegexes` | Same with regex |
+| `NaviLinkFilter` | Filter for collected links |
+| `CutAfterSharp` | Drop `#...` from links (recommended true) |
+| `PreprocessBasicLinkReplaceRegex`, `linkCutStrings` | Clean or cut links (remove tracking params) |
+| `LinkGatherTestString` | URL used by the link-collection test button |
+
+## ddgs (data collection)
+
+| Node | Meaning |
+|---|---|
+| `PageUrlToGatherDataFromMatchRules`, `PageCodeToGatherDataFromMatchRules` | Which pages are data pages |
+| `RangesMode` | `ALL_PAGE` (one row per page) or `AREAS` (one row per block) |
+| `RangeHarvestXpathes`, `RangeHarvestRegexes` | Blocks for `AREAS` mode |
+| `RangeSelectMode` | Which blocks to take: `ALL`, or a range |
+| `GlobalReplacesAfterDataGather` | Replaces for all fields |
+| `DataGatherTestingString` | URL used by the data test button |
+| `DataFields` | List of `DataField` |
+
+### DataField
+
+| Node | Meaning |
+|---|---|
+| `DataFieldName` | Column name |
+| `FieldType` | `standard`; `static` (in AREAS mode: taken from the whole page, same for every row); `spec` (special value, see `SpecValueType`) |
+| `SpecValueType` | For `spec` fields: `URL` (page URL), `PAGECODE` (whole page code), others such as last URL or load date. Ignored for standard fields |
+| `Xpathes` | XPath list. Several entries = alternatives |
+| `CutStrings` | Regex list applied to the XPath result (or to the page code if no XPath). Value = group `CutStringsRegexGroup` (0 means the first capture group in practice; test it) |
+| `SearchRegexInXpathResults` | Apply regex inside XPath results |
+| `TagsProcessingMode` | `REMOVE` (strip tags), `SAVE` (keep HTML), allowed tags in `AllowedTags` |
+| `FieldReplaces` | Replaces for this field |
+| `StaticFieldValueSelectMode`, `StaticFieldValuesUniteString` | When XPath finds several nodes: which to take (`ALL`, `FIRST`, `LAST`, range) and the join string |
+| `FieldNecessary` | `true`: row is dropped if the field is empty. Use only for 1-2 key fields (name, URL) |
+| `ValueNotEmpty`, `ValueMatchRules` | Value checks |
+| `DefaultValue` | Value when nothing is found |
+| `DownloadFiles`, `DownloadableExtensions`, `DownloadFolder`, `ReturnValue` | Download images/files found in the field; return full URL or local path (`FULL_VALUE`, `VIRTUAL_PATH`) |
+| `fieldDynamicPluginEngineSetting` | C# plugin for this field (`processDataFieldValue`) |
+
+## des (export)
+
+| Node | Meaning |
+|---|---|
+| `ExportExcel`, `ExcelFilenameGenerationFormula`, `ExcelSaveFolder` | Excel export |
+| `ExportCustom`, `CustomFormatGenerationFormula`, `CustomFormatFilenameGenerationFormula`, `SaveWin1251` | Text export by template (CSV, XML, anything). `<PUTONCE>header</PUTONCE>` is written once; `%field name%` is replaced with values; `<DC_CRREP>` is a line break |
+| `CustomFormatFileFtpUpload`, `FtpServer`... | Upload the file to FTP |
+| `ExportMySQL`, `ExportWP`, `ExportPlugin` | Database, WordPress, plugin export |
+| `RuntimeExport` | Export rows during the run, not only at the end |
+| `RewriteFile`, `ExcelAddDatetimeToFilename` | File naming |
+
+## dbs (run control)
+
+| Node | Meaning |
+|---|---|
+| `PagesPerParsing`, `ResultsPerParsing` | Limits per run (0 = no limit). Handy for test runs |
+| `MaximumDemoResults` | Limit of the demo version |
+| `ValidRegexes` | Page is valid only if its code matches (for example a footer id). Protects from saving block pages |
+| `InvalidRegexes` | Page is invalid if its code matches (captcha or block text) |
+| `ReputPagesToQueue`, `MaxQueueReputs` | Put failed/invalid pages back into the queue, max retries |
+| `MaxErrorsTillStop` | Stop after N errors (0 = never) |
+| `HandleHistoryAndQueue`, `ClearHistoryAfterSession`, `ClearQueueAfterSession`, `StartingUrlAlways` | History/queue: with history kept, already processed URLs are skipped next run |
+| `SendCampaignFinishNotification`, `SMTP*` | E-mail notifications |
