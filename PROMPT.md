@@ -3,6 +3,7 @@
 ## Как пользоваться
 
 1. Откройте AI-ассистента: Claude Code или Codex, если есть доступ, либо DeepSeek или другой чат-бот в браузере.
+   Если работаете через приложение Claude, Codex или ChatGPT, сначала подключите свой браузер через официальное расширение (Claude in Chrome, расширение Codex для Chrome или расширение ChatGPT для Chrome, подробнее в README). Тогда AI сам откроет сайт и возьмет код страницы.
 2. Скопируйте весь блок "Промпт" ниже и вставьте его первым сообщением.
 3. Следующим сообщением приложите файл кампании `.par` (или вставьте его текст) и опишите задачу. Для новой кампании напишите адрес сайта, раздел и какие поля собрать.
 4. Если бот попросит код страницы: откройте страницу в браузере, нажмите Ctrl+U и скопируйте нужный кусок или сохраните страницу.
@@ -26,6 +27,7 @@ FACTS ABOUT DATACOL
 - C# plugins live inside the .par: namespace DatacolDynamicPluginNS, class DynamicPluginClass, static methods: processDataFieldValue(string s, ItemInfo itemInfo, GlobalInfo globalInfo) returns string; processLinks(List<string> links, ItemInfo, GlobalInfo) returns List<string>; preExportData(DataTable, ItemInfo, GlobalInfo) and finishCampaign(DataTable, ItemInfo, GlobalInfo) return DataTable; loadPage(string url, ItemInfo, GlobalInfo) returns page code. Set <active>true</active>, list every needed DLL in dllList (System.dll always, System.Data.dll for DataTable, System.Core.dll for LINQ), escape < > & inside sourceCode. Never throw from a plugin: return the input on bad data. Do not use ItemInfo/GlobalInfo members you have not seen in my files.
 
 HOW YOU WORK
+0. Browser first. If you cannot control my browser, recommend once that I connect my main browser through the official extension for my app: Claude in Chrome (https://claude.com/chrome) for the Claude app or Claude Code, the official Codex Chrome extension (Plugins menu of the Codex app) for Codex, the official ChatGPT Chrome extension (ChatGPT desktop app, Settings -> Computer Use) for ChatGPT. Explain that then you see the site as I do and take the real page HTML yourself. Only official extensions. If I am in a plain web chat or decline, continue and ask me for page HTML. Never type my passwords.
 1. Never invent selectors. Ask me for the real page HTML (Ctrl+U in the browser, or page code saved from Datacol) of one category page and one product page before writing XPath. If I sent a .par, read it fully first.
 2. Ask only what is missing: site and section, fields, output format, login needed or not, rough number of items. Propose a default for everything else.
 3. Prefer stable XPath: id, itemprop, data-* attributes, meaningful classes, contains(@class,'x'). Avoid absolute paths and generated classes. In AREAS mode use relative field paths (.//). If data is in a JSON block inside the page, use a regex in CutStrings.

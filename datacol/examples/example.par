@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <RunningCampaignSettingsParser xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <WaitingTime>5000</WaitingTime>
   <loaderSetting>
@@ -306,7 +306,7 @@
     <LoaderPlugin />
     <LoaderPluginConfig />
   </loaderSetting>
-  <settingsFileFullPath>C:\Users\38097\AppData\Roaming\Datacol7-64\Campaigns\demo.par</settingsFileFullPath>
+  <settingsFileFullPath>C:\Users\m1ha\AppData\Roaming\Datacol7-64\Campaigns\demo.par</settingsFileFullPath>
   <dbs>
     <Interval>0</Interval>
     <IntervalTo>0</IntervalTo>
@@ -338,7 +338,6 @@
     <SMTPlogin />
     <SMTPpassword />
     <SMTPssl>false</SMTPssl>
-    <CampaignDescription />
   </dbs>
   <dns>
     <GenerateStartingUrls>false</GenerateStartingUrls>
@@ -814,7 +813,7 @@
         <DownloadLinkIdentificationRule />
         <DownloadFilenameGenerationMode>NOT</DownloadFilenameGenerationMode>
         <DownloadExistingFilesHandlingMode>OVERWRITE_EXISTING</DownloadExistingFilesHandlingMode>
-        <DownloadGenerationFilenameFormula></DownloadGenerationFilenameFormula>
+        <DownloadGenerationFilenameFormula />
         <DownloadFileFinalExtension />
         <DownloadFileFolderGenerationMode>NOT</DownloadFileFolderGenerationMode>
         <DownloadGenerationFileFolderFormula />
@@ -918,7 +917,7 @@
         <DownloadLinkIdentificationRule />
         <DownloadFilenameGenerationMode>NOT</DownloadFilenameGenerationMode>
         <DownloadExistingFilesHandlingMode>OVERWRITE_EXISTING</DownloadExistingFilesHandlingMode>
-        <DownloadGenerationFilenameFormula></DownloadGenerationFilenameFormula>
+        <DownloadGenerationFilenameFormula />
         <DownloadFileFinalExtension />
         <DownloadFileFolderGenerationMode>NOT</DownloadFileFolderGenerationMode>
         <DownloadGenerationFileFolderFormula />
@@ -1022,7 +1021,7 @@
         <DownloadLinkIdentificationRule />
         <DownloadFilenameGenerationMode>NOT</DownloadFilenameGenerationMode>
         <DownloadExistingFilesHandlingMode>OVERWRITE_EXISTING</DownloadExistingFilesHandlingMode>
-        <DownloadGenerationFilenameFormula></DownloadGenerationFilenameFormula>
+        <DownloadGenerationFilenameFormula />
         <DownloadFileFinalExtension />
         <DownloadFileFolderGenerationMode>NOT</DownloadFileFolderGenerationMode>
         <DownloadGenerationFileFolderFormula />
@@ -1133,7 +1132,7 @@
         <DownloadLinkIdentificationRule />
         <DownloadFilenameGenerationMode>NOT</DownloadFilenameGenerationMode>
         <DownloadExistingFilesHandlingMode>SAVE_EXISTING</DownloadExistingFilesHandlingMode>
-        <DownloadGenerationFilenameFormula></DownloadGenerationFilenameFormula>
+        <DownloadGenerationFilenameFormula>asd</DownloadGenerationFilenameFormula>
         <DownloadFileFinalExtension />
         <DownloadFileFolderGenerationMode>NOT</DownloadFileFolderGenerationMode>
         <DownloadGenerationFileFolderFormula />
@@ -1235,7 +1234,7 @@
         <DownloadLinkIdentificationRule />
         <DownloadFilenameGenerationMode>NOT</DownloadFilenameGenerationMode>
         <DownloadExistingFilesHandlingMode>OVERWRITE_EXISTING</DownloadExistingFilesHandlingMode>
-        <DownloadGenerationFilenameFormula></DownloadGenerationFilenameFormula>
+        <DownloadGenerationFilenameFormula />
         <DownloadFileFinalExtension />
         <DownloadFileFolderGenerationMode>NOT</DownloadFileFolderGenerationMode>
         <DownloadGenerationFileFolderFormula />

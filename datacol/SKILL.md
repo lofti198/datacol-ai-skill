@@ -18,6 +18,16 @@ The user is usually not a programmer. Talk in plain language, give exact click p
 5. Do not put passwords, proxy credentials or license data into chat output. If a campaign needs them, tell the user which field to fill in Datacol.
 6. After any change, tell the user exactly how to check it in Datacol (which test button, which URL), and what result to expect.
 
+## First: connect the user's browser
+
+At the start of the work, check whether you have a tool that controls the user's own browser. If you do not, recommend once, in plain words, that the user connects their main browser through the official extension for the app they use, and explain why: you will see the site as they see it (their login, cookies, JavaScript-rendered pages, anti-bot pages), take the real page HTML yourself and check XPath on the live page, instead of asking them to copy code with Ctrl+U.
+
+- Claude app or Claude Code: Claude in Chrome, https://claude.com/chrome (in Claude Code: `/chrome`, docs https://code.claude.com/docs/en/chrome).
+- Codex app: the official Codex Chrome extension, installed from the Plugins menu of the Codex app (https://developers.openai.com/codex/app/chrome-extension).
+- ChatGPT desktop app: the official ChatGPT Chrome extension, Settings -> Computer Use -> choose the browser -> Install, then pick the browser with @ in the chat (https://developers.openai.com/training/walkthroughs/using-your-computer-and-browser).
+
+Only official extensions from Anthropic or OpenAI, never third-party copies. If the user declines or cannot install it, continue without it: ask for page HTML as described below. With the browser connected, never type passwords or payment data for the user; they log in themselves.
+
 ## Campaign structure in one screen
 
 | XML section | Datacol UI | What it controls |
