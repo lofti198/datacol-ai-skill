@@ -18,6 +18,19 @@ The user is usually not a programmer. Talk in plain language, give exact click p
 5. Do not put passwords, proxy credentials or license data into chat output. If a campaign needs them, tell the user which field to fill in Datacol.
 6. After any change, tell the user exactly how to check it in Datacol (which test button, which URL), and what result to expect.
 
+## Datacol settings folder: start there
+
+Datacol keeps everything in `%APPDATA%\Datacol7-64` (usually `C:\Users\<name>\AppData\Roaming\Datacol7-64`):
+
+- `Campaigns\` - the user's campaigns (`name.par`); a file `name.db` next to a campaign belongs to Datacol (results, queue, history), do not edit or delete it.
+- `Campaigns\shop-parsers\`, `content-parsers\`, `contact-parsers\`, `ad-parsers\`, `news-parsers\`, `seo-parsers\`, `social-parsers\` - ready template campaigns by type. A good starting point for a new campaign: find the closest template, copy it to `Campaigns\` under a new name and adapt it.
+- `Plugins\`, `DynamicPluginLibs\` - Datacol's own DLLs. Read only, never change.
+- `license.dat`, `license1.dat`, `general-settings.dat`, proxy lists (`proxy*.txt`), `BrowserProfiles\` - license, proxies and browser sessions. Never open, copy or send their contents.
+
+**If you have file access** (Claude Code, Codex and similar): go to this folder first, without asking for a path. Find the campaign the user names in `Campaigns\` (search by name, also in subfolders), look at templates there, and save new or fixed campaigns to `Campaigns\` by default, so the user sees them in Datacol right away. Before changing an existing campaign, save a copy next to it (`name.before-fix.par`). Tell the user the file name you saved. If the folder does not exist, ask where Datacol keeps campaigns (an older version may use another folder name).
+
+**If you have no file access** (ChatGPT, web chat bots): tell the user where to find the files: press Win+R, type `%APPDATA%\Datacol7-64\Campaigns` and press Enter. From there they attach the campaign `.par` and put the file you return back into the same folder. Templates are in the subfolders (`shop-parsers` and others).
+
 ## First: connect the user's browser
 
 At the start of the work, check whether you have a tool that controls the user's own browser. If you do not, recommend once, in plain words, that the user connects their main browser through the official extension for the app they use, and explain why: you will see the site as they see it (their login, cookies, JavaScript-rendered pages, anti-bot pages), take the real page HTML yourself and check XPath on the live page, instead of asking them to copy code with Ctrl+U.
