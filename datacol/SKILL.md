@@ -53,7 +53,7 @@ Only official extensions from Anthropic or OpenAI, never third-party copies. If 
 | `dynamicPluginEngineSetting` | Плагины | Campaign-level C# plugins: link processing, pre-export, finish, page load, proxy load |
 | `ThreadNumber`, `WaitingTime` | Основные | Threads and pause between requests (ms) |
 
-Details for every important field: `references/par-format.md`. Plugins: `references/plugins.md`. Typical breakages: `references/troubleshooting.md`. A complete working example: `examples/example.par`.
+Details for every important field: `references/par-format.md`. Plugins: `references/plugins.md`. Typical breakages: `references/troubleshooting.md`. A complete working example: `examples/example.par`. Moving from Datacol 7 to Datacol 8 (install, license, campaign transfer, what does not move, DLL plugins as a paid service): `references/migration-dc7-to-dc8.md`.
 
 ## How Datacol walks a site
 
