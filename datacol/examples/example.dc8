@@ -1,0 +1,86 @@
+{
+  "format": "datacol8-campaign",
+  "version": 1,
+  "root": "RunningCampaignSettingsParser",
+  "settings": {
+    "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "@xmlns:xsd": "http://www.w3.org/2001/XMLSchema",
+    "ThreadNumber": "3",
+    "ddgs": {
+      "MatchStringList": {
+        "string": "/product/"
+      },
+      "DataFields": {
+        "#items": [
+          {
+            "DataField": {
+              "FieldType": "standard",
+              "DataFieldName": "Название",
+              "Xpathes": {
+                "string": "//h4[@itemprop='name']"
+              }
+            }
+          },
+          {
+            "DataField": {
+              "FieldType": "standard",
+              "DataFieldName": "Цена",
+              "Xpathes": {
+                "string": "//span[@itemprop='price']"
+              }
+            }
+          },
+          {
+            "DataField": {
+              "FieldType": "standard",
+              "DataFieldName": "Описание",
+              "Xpathes": {
+                "string": "//p[@itemprop='description']"
+              }
+            }
+          },
+          {
+            "DataField": {
+              "FieldType": "standard",
+              "DataFieldName": "Отзывы",
+              "Xpathes": {
+                "string": "//span[@itemprop='reviewCount']"
+              }
+            }
+          },
+          {
+            "DataField": {
+              "FieldType": "spec",
+              "DataFieldName": "URL",
+              "SpecValueType": "URL"
+            }
+          }
+        ]
+      }
+    },
+    "des": {
+      "ExportExcel": "true",
+      "RuntimeExport": "false",
+      "ExcelFilenameGenerationFormula": "demo.xlsx"
+    },
+    "loaderSetting": {
+      "LoaderType": "STANDARD"
+    },
+    "dns": {
+      "StartingUrlsList": {
+        "string": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops"
+      },
+      "GatherLinksMode": "IN",
+      "GatherLinksAreaXPathes": {
+        "#items": [
+          {
+            "string": "//a[@itemprop='name']"
+          },
+          {
+            "string": "//a[@rel='next']"
+          }
+        ]
+      }
+    }
+  }
+}
