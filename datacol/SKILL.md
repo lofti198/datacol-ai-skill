@@ -113,7 +113,7 @@ Details for every important field: `references/par-format.md`. Plugins: `referen
 
 ## Plugins (C#)
 
-Datacol compiles small C# snippets inside the campaign file (the same plugins in Datacol 7 and 8; Datacol 8 differences in `references/datacol8.md`). Use them only when XPath, regex and replaces cannot do the job (calculations, joining fields, custom page loading, filtering rows). Signatures, required DLLs and examples: `references/plugins.md`. When adding a plugin: set `<active>true</active>`, keep `namespace DatacolDynamicPluginNS`, class `DynamicPluginClass`, the exact method name, and add every needed DLL to `dllList` (for example `System.Data.dll` for `DataTable`/`DataRow`).
+Datacol compiles small C# snippets inside the campaign file (the same plugins in Datacol 7 and 8). For Datacol 8 plugins, loader plugins, campaign kinds and moving Datacol 7 DLL plugins (what moves as a dynamic plugin, what needs a paid rework by the Datacol team) read `references/plugins-datacol8.md`. Use them only when XPath, regex and replaces cannot do the job (calculations, joining fields, custom page loading, filtering rows). Signatures, required DLLs and examples: `references/plugins.md`. When adding a plugin: set `<active>true</active>`, keep `namespace DatacolDynamicPluginNS`, class `DynamicPluginClass`, the exact method name, and add every needed DLL to `dllList` (for example `System.Data.dll` for `DataTable`/`DataRow`).
 
 ## What you cannot do from the file alone
 

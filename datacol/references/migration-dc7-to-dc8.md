@@ -61,7 +61,7 @@ Back to Datacol 7: right-click the campaign, "Экспорт кампании...
 
 1. **Datacol 7 DLL plugins** (installed with "Импорт плагина" and picked in the "Плагин" lists: loader, field, link, start URL and export plugins). They are built for Datacol 7 and do not work in Datacol 8. The campaign runs, the plugin is skipped with a warning in the log. If the plugin loaded the pages, the campaign does not start. **Reworking plugins for Datacol 8 is a paid service of the Datacol team: send the user to support.** Do not promise to port a DLL plugin yourself; you may offer to check whether the job can be done with XPath, regex or a dynamic plugin instead.
 2. **Queue and history** (the `.db` file next to the `.par`) are not copied. To continue an unfinished run, copy `<name>.db` by hand into the Datacol 8 folder where `<name>.dc8` is. Datacol 8 continues from the Datacol 7 queue.
-3. **Datacol 7 program settings**: proxy lists, schedule, program options. They are set again in Datacol 8.
+3. **Datacol 7 program settings**: proxy lists and program options. They are set again in Datacol 8. The schedule moves separately: in the "Расписание" window press "Импорт из Datacol 7..." and pick the Datacol 7 `Scheduler.xml`. Imported tasks are added switched off; the user turns on the needed ones once the campaigns are in Datacol 8.
 4. **Proxy checker campaigns** (`.prch`): Datacol 8 has no such campaigns.
 5. **Export by an Internet Explorer scenario**: skipped in Datacol 8. Use export by a browser scenario (Edge or Chrome) instead.
 

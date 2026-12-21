@@ -18,7 +18,8 @@ A `.par` file also opens in Datacol 8, but before it runs Datacol 8 offers to co
 - `%APPDATA%\Datacol8\settings.json` - program settings. `%APPDATA%\Datacol8\DynamicPluginLibs\` - DLLs for C# plugins. Read only.
 - `%LOCALAPPDATA%\Datacol8-data\errors.log` - errors of the program; ask the user for it when the program showed an error window.
 - `%LOCALAPPDATA%\Datacol8\current\Datacol8.exe` - the installed program.
-- Never open account or license data, proxies or browser profiles (`%LOCALAPPDATA%\Datacol8-data\BrowserProfiles`).
+- Never open, copy or send these files of `%APPDATA%\Datacol8`: `account.dat`, `license.dat`, `license-keys.xml`, `proxy-sets.dat`; and never the browser profiles (`%APPDATA%\Datacol8\PickerProfile`, `%LOCALAPPDATA%\Datacol8-data\BrowserProfiles`). They hold the sign-in, license, proxies with passwords and site cookies.
+- Never edit a file of the other version: a Datacol 8 user's `.par` in the Datacol 7 folder stays as it is; make a `.dc8` in the Datacol 8 folder instead.
 
 ## The .dc8 file
 
@@ -90,7 +91,7 @@ Datacol 8 has a Picker (choose XPath by clicking on the page) and a new campaign
 
 ## C# plugins in Datacol 8
 
-The same dynamic plugins as in Datacol 7 (`plugins.md`): same namespace, class, method names and signatures, same places in the settings. Differences:
+Full guide, with loader plugins, campaign kinds and what every Datacol 7 DLL plugin becomes: `plugins-datacol8.md`. In short, the same dynamic plugins as in Datacol 7 (`plugins.md`): same namespace, class, method names and signatures, same places in the settings. Differences:
 - Compiled with the latest C# (Datacol 7: C# 5). Old code compiles unchanged; new code may use modern syntax.
 - `DynamicPluginData` (`ItemInfo`, `GlobalInfo`), `HtmlAgilityPack` and `LowLevel` are always available. From `LowLevel.extra` only `strip_tags`, `sc` and `GetAllLines` exist; if old code uses another `extra` function, rewrite it in plain C#.
 - Plugins run on several threads at once, as in Datacol 7: keep static fields thread-safe.
@@ -100,7 +101,7 @@ The same dynamic plugins as in Datacol 7 (`plugins.md`): same namespace, class, 
 
 ## What Datacol 8 does not do
 
-- Compiled DLL plugins of Datacol 7 (imported with "Импорт плагина", chosen in the "Плагин" lists: loader, field, links, start URLs, areas, export, before export, at the end). They are skipped; a campaign whose loader is such a plugin does not start. Do not try to make them work: rebuilding them for Datacol 8 is a paid service of the Datacol team (support below). Often the job can be done with a dynamic C# plugin instead; offer that when it is simple.
+- Compiled DLL plugins of Datacol 7 (imported with "Импорт плагина", chosen in the "Плагин" lists: loader, field, links, start URLs, areas, export, before export, at the end). They are skipped; a campaign whose loader is such a plugin does not start. Do not try to make them work: rebuilding them for Datacol 8 is a paid service of the Datacol team (support below). Many of them can be replaced by a dynamic C# plugin or a built-in feature: `plugins-datacol8.md` says which.
 - Proxy checker campaigns (`.prch`).
 - Export by an Internet Explorer scenario (use the browser export scenario instead).
 
