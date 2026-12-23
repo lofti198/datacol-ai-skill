@@ -15,6 +15,22 @@
 | Are my pages in Google and Yandex | "Проверка индексации" |
 | Which proxies work, and open the needed site | "Проверка прокси" |
 
+## Ready samples in the campaign tree
+
+They are copied into the campaigns folder at the first start. Offer one before building a parser: the user changes the start pages and runs it. State of the check: 23 December 2026; sites change, so test with 3-5 results first.
+
+| Folder | Samples | Notes |
+|---|---|---|
+| root | demo | laptops of a test shop, the quickest first run |
+| ad-parsers | auto.ria.com, olx.ua, olx.pl, craigslist.org, work.ua-jobs, farpost.ru | auto.ria opens the phone with a click; olx.pl comes without phones; farpost.ru needs its pauses, the site blocks fast requests |
+| contact-parsers | zoon.ru, yandex-directory, email-parser, phone-parser, 11880.com | zoon.ru takes everything from the list pages and needs its pauses; 11880.com is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
+| content-parsers | articles-parser, content-by-urls, forum-parser, wikipedia.org | forum-parser is made for XenForo forums (start: mmgp.com) |
+| news-parsers | newsru.com | |
+| seo-parsers | title-keywords-description-h1-h2-h3, whois, google-search | whois takes domains, one per line; google-search is set to "Мой Chrome", a robot check is answered by the user |
+| shop-parsers | rozetka.com.ua, amazon.com-tovar, ebay.com, etsy.com | ebay needs a visible browser window; etsy is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
+
+farpost.ru, zoon.ru and olx.pl come with the version after 8.0.31. VK, AliExpress and Taobao samples are not shipped.
+
 ## Kinds: input and settings
 
 Every kind has its own file with its own root element. Create them in the program or with the MCP tool `create_campaign`, not by hand. Exact paths and values of all settings: `get_campaign`.
