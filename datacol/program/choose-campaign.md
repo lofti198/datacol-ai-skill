@@ -1,0 +1,42 @@
+# Which campaign for which task
+
+| The user wants | Take |
+|---|---|
+| Goods, ads, articles, any data from a site | Site parser; first look at the ready samples in the campaign tree |
+| Companies of a city: phones, addresses, sites | "Организации из Google Maps" or "Организации из Яндекс Карт" |
+| Emails and phones from company sites | Maps first, then a chain: column with the site -> the sample parser `email-parser` or `phone-parser` |
+| Prices of competitors for my goods | "Мониторинг цен" |
+| New purchase prices from supplier files | "Мониторинг цен" with "Прайсы поставщиков"; for the JTL-Wawi shop system "Цены поставщиков для JTL-Wawi" |
+| Columns (price, city, phone) out of free text: posts, ads, descriptions | "Данные из текста (нейросеть)", often as the second campaign of a chain |
+| Posts and comments of Telegram channels, who writes there | "Сообщения каналов и групп Telegram" |
+| Members of a Telegram group | "Участники групп Telegram" |
+| Followers of an Instagram profile | "Подписчики Instagram" |
+| Text of YouTube videos | "Субтитры YouTube" |
+| Are my pages in Google and Yandex | "Проверка индексации" |
+| Which proxies work, and open the needed site | "Проверка прокси" |
+
+## Kinds: input and settings
+
+Every kind has its own file with its own root element. Create them in the program or with the MCP tool `create_campaign`, not by hand. Exact paths and values of all settings: `get_campaign`.
+
+| Kind (id) | File | Input, one per line | Main settings | Needs |
+|---|---|---|---|---|
+| Парсер сайтов (`parser`) | `.dc8` | start pages | fields, links to follow, browser, export | for sites that build pages with JavaScript: the browser |
+| Организации из Google Maps (`google-maps`) | `.gmaps` | search queries: кафе, стоматология | center of the area, radius, language, pause | Edge or Chrome |
+| Организации из Яндекс Карт (`yandex-maps`) | `.ymaps` | search queries | center, radius, pause | Edge or Chrome |
+| Мониторинг цен (`price-monitor`) | `.pmc` | a table from Excel: product, our price or our link, then links of competitors | `MatrixFile`, `Rules` (price XPath for a site), `PriceLists` (supplier files), `SuggestPrice`, `BelowPercent`, `MinMarkup`, `Rounding`, `SkipOutOfStock`, `TrackChanges`, `KeepDates` | - |
+| Цены поставщиков для JTL-Wawi (`supplier-prices`) | `.spc` | none, two files in the settings | `PriceFile`, `ArticleFile`, `Discount1`, `UpdateSales` | an article export from JTL |
+| Данные из текста (`ai-text`) | `.ait` | texts, or a table from Excel, or the results of the previous campaign | `Fields` ("Цена: число", one per line), `Several`, `TextsFile`, `TextColumns`, `Provider`, `Model`, `RowsLimit` | the user's own key of an AI service: "Программа" -> "Ключи AI..." |
+| Сообщения Telegram (`telegram-messages`) | `.tgc` | channels and groups | period, `Keywords`, `ExcludeWords`, `OnlyNew`, `Comments`, `DownloadMedia` | own Telegram account, api_id and api_hash |
+| Участники Telegram (`telegram-members`) | `.tgm` | groups | `FromMessages`, `Unique`, `SkipBots` | the same |
+| Подписчики Instagram (`instagram-followers`) | `.igf` | profiles | `FollowersLimit`, `Contacts`, pauses | own Instagram accounts, signed in through the browser window |
+| Субтитры YouTube (`youtube-subtitles`) | `.yts` | videos, playlists, channels | `Languages`, `AutoSubtitles`, `ByPhrases` | the yt-dlp program |
+| Проверка индексации (`index-check`) | `.ixc` | pages or a sitemap address | `Google`, `Yandex`, `Limit`, `PauseFrom`, `PauseTo` | Google Chrome |
+| Проверка прокси (`proxy-check`) | `.pxc` | proxies: `host:port` or `host:port:login:password` | `FromSet`, `Type`, `Site`, `SaveTo` | - |
+
+Good to know:
+- **Telegram:** a closed group or channel works only if the user's account is already in it; the input is then its invite link or a link to any message there. Members are visible only when the group shows them.
+- **Index check:** opens Google Chrome with a separate Datacol profile. If the search engine asks to confirm that the user is not a robot, the user answers in the window within 5 minutes and the check goes on. "Не проверено" means the search engine did not answer, it does not mean "not in the index".
+- **Data from text:** the texts are sent to the AI service the user chose, and the service charges for it. Suggest `RowsLimit` 5-10 for the first try. Texts that were already read are not sent again.
+- **Proxy check:** "Сохранить рабочие в набор" stores the working proxies as a set that any campaign can choose.
+- Accounts, keys, proxies with passwords and codes are entered by the user in the program. Never ask for them in chat.

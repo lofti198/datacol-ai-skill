@@ -1,6 +1,6 @@
 ---
 name: datacol
-description: Build, fix and check Datacol web scraper campaigns for Datacol 7 (.par files) and Datacol 8 (.dc8 files, campaign kinds such as Google Maps, Telegram, Instagram, price monitoring, YouTube subtitles), and help users move from Datacol 7 to Datacol 8. Use when the user mentions Datacol, a .par or .dc8 campaign, a parser that stopped collecting data (empty fields, wrong price, no links, 403, captcha), wants a new campaign for a site, needs a C# field/loader/export plugin for Datacol, asks what Datacol 8 can do, or asks about installing Datacol 8, its license or moving campaigns and plugins from Datacol 7. Works with the campaign files directly or drives Datacol 8 through its MCP server.
+description: Build, fix and check Datacol web scraper campaigns for Datacol 7 (.par files) and Datacol 8 (.dc8 files, campaign kinds such as Google and Yandex Maps, Telegram, Instagram, price monitoring, data from text through AI, index check, proxy check, YouTube subtitles), and help users move from Datacol 7 to Datacol 8. Use when the user mentions Datacol, a .par or .dc8 campaign, a parser that stopped collecting data (empty fields, wrong price, no links, 403, captcha), wants a new campaign for a site, needs a C# field/loader/export plugin for Datacol, asks what Datacol 8 can do, which campaign to use for a task, how to run one campaign after another or on a schedule, or asks about installing Datacol 8, its license or moving campaigns and plugins from Datacol 7. Works with the campaign files directly or drives Datacol 8 through its MCP server.
 ---
 
 # Datacol campaigns (.par and .dc8)
@@ -8,9 +8,11 @@ description: Build, fix and check Datacol web scraper campaigns for Datacol 7 (.
 Datacol is a Windows desktop web scraper. One scraping job is a **campaign**. There are two versions in use:
 
 - **Datacol 7**: a campaign is a `.par` file, plain XML (UTF-8, root element `RunningCampaignSettingsParser`).
-- **Datacol 8** (the rewrite on .NET 8): a parser campaign is a `.dc8` file, the same settings tree written as JSON. Datacol 8 also has campaign kinds with their own files (Google Maps, Instagram followers, price monitoring, Telegram members and messages, YouTube subtitles), and can be driven by an agent through MCP.
+- **Datacol 8** (the rewrite on .NET 8): a parser campaign is a `.dc8` file, the same settings tree written as JSON. Datacol 8 also has campaign kinds with their own files (Google Maps, Yandex Maps, Instagram followers, price monitoring, supplier prices, Telegram members and messages, data from text through AI, index check, proxy check, YouTube subtitles), can start one campaign after another (chains), and can be driven by an agent through MCP.
 
 All settings, their names and meaning are the same in both versions; this file and `references/par-format.md` describe them in the `.par` (XML) form. For Datacol 8 read `references/datacol8.md` as well: file format, folders, kinds, MCP, plugin differences, what Datacol 8 does not do. For questions about moving from Datacol 7 (install, license, transferring campaigns, DLL plugins): `references/migration-dc7-to-dc8.md`.
+
+**What to run for the user's task** (which campaign kind, chains, schedule, blocked sites, scrolling, characteristics in columns): the folder `program/`, start with `program/README.md`. Read it whenever the user describes a goal and not a broken campaign, and offer the simplest way the program already has before building a parser.
 
 You can read and edit campaign files as text, and the user opens them in Datacol to run them.
 
@@ -82,6 +84,7 @@ Details for every important field: `references/par-format.md`. Plugins: `referen
 
 ## Workflow: new campaign for a site
 
+0. Datacol 8: check `program/choose-campaign.md` first, a ready kind may do the job without a parser. If the task has two steps (links then pages, companies then their sites), plan a chain (`program/recipes.md`).
 1. Ask (only what is unknown): site URL, which section, which fields, output format (Excel, CSV, other), roughly how many items, does the site need login, does Datacol load it at all.
 2. Get real HTML of: one listing/category page, one product page, the pagination links.
 3. Start from `examples/example.par` for Datacol 7 or `examples/example.dc8` for Datacol 8 (or the user's similar campaign) and change (in `.dc8` the same elements, in JSON form):

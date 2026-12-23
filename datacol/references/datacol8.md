@@ -4,7 +4,7 @@ Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows). The scraping logic and 
 
 ## How to tell which version the user has
 
-- File extension: `.par` = Datacol 7 campaign. `.dc8` = Datacol 8 parser campaign. `.gmaps`, `.igf`, `.pmc`, `.tgm`, `.tgc`, `.yts` = Datacol 8 campaigns of other kinds (table below).
+- File extension: `.par` = Datacol 7 campaign. `.dc8` = Datacol 8 parser campaign. `.gmaps`, `.ymaps`, `.igf`, `.pmc`, `.spc`, `.ait`, `.ixc`, `.pxc`, `.tgm`, `.tgc`, `.yts` = Datacol 8 campaigns of other kinds (table below).
 - Folder: `%APPDATA%\Datacol7-64` = Datacol 7, `%APPDATA%\Datacol8` = Datacol 8. Both can exist on one computer: Datacol 8 installs next to Datacol 7.
 - Window: Datacol 8 asks to sign in (Google or a code by email) and shows the account email; Datacol 7 uses an activation code.
 - If none of this is known, ask once: "Datacol 7 or Datacol 8?".
@@ -53,6 +53,8 @@ To give a campaign back to Datacol 7 the user exports it from Datacol 8 as `.par
 
 ## Campaign kinds
 
+The full list with the task each kind solves is in `../program/choose-campaign.md`; the table below gives the root elements and setting names of the older kinds.
+
 Besides the site parser, Datacol 8 has campaign kinds with their own window and file. Their files are XML with their own root element. Create them in the program ("new campaign", choose the kind) or through the agent tools below rather than by hand; then change the input and settings.
 
 | Kind | File | Input (one per line) | Main settings | Needs |
@@ -64,7 +66,9 @@ Besides the site parser, Datacol 8 has campaign kinds with their own window and 
 | Сообщения каналов и групп Telegram | `.tgc`, root `TelegramMessagesCampaign` | `Channels`: @name, name or t.me link | `Days`, `DateFrom`, `DateTo`, `MessagesLimit`, `OnlyNew`, `Keywords`, `ExcludeWords`, `Comments`, `DownloadMedia`, `MediaFolder`, `MaxFileMb` | as above; this kind is newer than 8.0.16, it may be missing in older installs |
 | Субтитры YouTube | `.yts`, root `YouTubeSubtitlesCampaign` | `Links`: video, playlist or channel links | `Languages`, `AutoSubtitles`, `ByPhrases`, `VideosLimit`, `Pause`, `YtDlpPath`, `ExtraArguments` | the yt-dlp program |
 
-Closed groups and channels by invite link are not supported by the Telegram kinds. Accounts, api keys and login codes are entered by the user in the program; never ask for them in chat.
+Roots of the newer kinds: `YandexMapsCampaign` (.ymaps), `SupplierPricesCampaign` (.spc), `AiTextCampaign` (.ait), `IndexCheckCampaign` (.ixc), `ProxyCheckCampaign` (.pxc).
+
+The Telegram kinds read a closed group or channel only when the user's account is already in it (invite link or a link to a message there). Accounts, api keys and login codes are entered by the user in the program; never ask for them in chat.
 
 ## Driving Datacol 8 directly (MCP)
 
@@ -77,7 +81,7 @@ Datacol 8 is also an MCP server: `Datacol8.exe mcp`. If the user works in Claude
 
 Tools: `list_kinds`, `list_campaigns`, `create_campaign` (any kind; for the parser start URLs and fields with XPath at once), `get_campaign` (all settings with path, caption and value; passwords hidden), `set_input`, `set_settings` (by path; an unknown path saves nothing), `add_data_field`, `start_run` (in the background, optional result limit for a test), `run_status`, `pause_run`, `resume_run`, `stop_run`, `answer_question` (login code, captcha text), `get_results`, `get_log`.
 
-Limits: the agent sees only the runs it started; a run started in the program window is not visible to it, and the window does not show runs the agent started. Results also go to the campaign export (Excel and so on), logs to `Документы\Datacol_Logs`.
+Limits: the agent sees only the runs it started; a run started in the program window is not visible to it, and the window does not show runs the agent started. A run started by the agent does not start the next campaign of a chain. Results also go to the campaign export (Excel and so on), logs to `Документы\Datacol_Logs`.
 
 Good flow with MCP: create the campaign, `start_run` with a limit of 10-20 results, read `get_results` and `get_log`, fix XPath with `set_settings` or `add_data_field`, run again, then tell the user the campaign name to open in the program.
 
@@ -87,7 +91,7 @@ Campaign settings window tabs: "Общие" (sections Основные, Ошиб
 
 Campaign tree right-click menu: "Импорт кампании...", "Экспорт кампании...", "Скопировать кампании из Datacol 7".
 
-Datacol 8 has a Picker (choose XPath by clicking on the page) and a new campaign wizard. Browser loading uses Edge or Chrome installed on the computer (engines Playwright or PuppeteerSharp), not the built-in CefSharp of Datacol 7: without Edge or Chrome browser campaigns do not start.
+Datacol 8 has a Picker (choose XPath by clicking on the page) and a new campaign wizard. Browser loading uses Edge or Chrome installed on the computer (`loaderSetting/BrowserEngine`: Playwright, PuppeteerSharp, or `MyChrome` = "Мой Chrome", the user's Google Chrome in a normal window with a separate Datacol profile), not the built-in CefSharp of Datacol 7: without Edge or Chrome browser campaigns do not start.
 
 ## C# plugins in Datacol 8
 
@@ -102,7 +106,7 @@ Full guide, with loader plugins, campaign kinds and what every Datacol 7 DLL plu
 ## What Datacol 8 does not do
 
 - Compiled DLL plugins of Datacol 7 (imported with "Импорт плагина", chosen in the "Плагин" lists: loader, field, links, start URLs, areas, export, before export, at the end). They are skipped; a campaign whose loader is such a plugin does not start. Do not try to make them work: rebuilding them for Datacol 8 is a paid service of the Datacol team (support below). Many of them can be replaced by a dynamic C# plugin or a built-in feature: `plugins-datacol8.md` says which.
-- Proxy checker campaigns (`.prch`).
+- Proxy checker campaigns of Datacol 7 (`.prch`) do not open; Datacol 8 has its own kind "Проверка прокси" (`.pxc`).
 - Export by an Internet Explorer scenario (use the browser export scenario instead).
 
 ## License and demo
