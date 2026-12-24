@@ -126,7 +126,7 @@ Other action and condition types exist (click, input, wait for element). Build t
 | `FieldType` | `standard`; `static` (in AREAS mode: taken from the whole page, same for every row); `spec` (special value, see `SpecValueType`) |
 | `SpecValueType` | For `spec` fields: `URL` (page URL), `PAGECODE` (whole page code), others such as last URL or load date. Ignored for standard fields |
 | `Xpathes` | XPath list. Several entries = alternatives |
-| `CutStrings` | Regex list applied to the XPath result (or to the page code if no XPath). Value = group `CutStringsRegexGroup` (0 means the first capture group in practice; test it) |
+| `CutStrings` | Regex list applied to the XPath result (or to the page code if no XPath). Value = group `CutStringsRegexGroup` (default 0 = the whole match; set 1 for the first capture group) |
 | `SearchRegexInXpathResults` | Apply regex inside XPath results |
 | `TagsProcessingMode` | `REMOVE` (strip tags), `SAVE` (keep HTML), allowed tags in `AllowedTags` |
 | `FieldReplaces` | Replaces for this field |

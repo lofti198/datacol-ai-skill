@@ -83,6 +83,8 @@ Tools: `list_kinds`, `list_campaigns`, `create_campaign` (any kind; for the pars
 
 Limits: the agent sees only the runs it started; a run started in the program window is not visible to it, and the window does not show runs the agent started. A run started by the agent does not start the next campaign of a chain. Results also go to the campaign export (Excel and so on), logs to `Документы\Datacol_Logs`.
 
+Runs started by the agent use the browser chosen in the campaign (`loaderSetting/BrowserEngine`) in versions newer than 8.0.33; older ones always take the built-in one. The export works as in the window, so with `des/ExportTelegram` on every test run writes to the user's chat: set it to `NO` while testing and turn it on at the end. The schedule cannot be set through MCP.
+
 Good flow with MCP: create the campaign, `start_run` with a limit of 10-20 results, read `get_results` and `get_log`, fix XPath with `set_settings` or `add_data_field`, run again, then tell the user the campaign name to open in the program.
 
 ## The program window (names to give the user)
@@ -91,7 +93,7 @@ Campaign settings window tabs: "Общие" (sections Основные, Ошиб
 
 Campaign tree right-click menu: "Импорт кампании...", "Экспорт кампании...", "Скопировать кампании из Datacol 7".
 
-Datacol 8 has a Picker (choose XPath by clicking on the page) and a new campaign wizard. Browser loading uses Edge or Chrome installed on the computer (`loaderSetting/BrowserEngine`: Playwright, PuppeteerSharp, or `MyChrome` = "Мой Chrome", the user's Google Chrome in a normal window with a separate Datacol profile), not the built-in CefSharp of Datacol 7: without Edge or Chrome browser campaigns do not start.
+Datacol 8 has a Picker (choose XPath by clicking on the page) and a new campaign wizard. Browser loading uses Edge or Chrome installed on the computer (`loaderSetting/BrowserEngine`: Playwright, PuppeteerSharp, `MyChrome` = "Мой Chrome", the user's Google Chrome in a normal window with a separate Datacol profile, or `ChromeExtension` = "Мой Chrome через расширение", the user's ordinary Chrome through the Datacol extension), not the built-in CefSharp of Datacol 7: without Edge or Chrome browser campaigns do not start.
 
 ## C# plugins in Datacol 8
 
@@ -105,6 +107,7 @@ Full guide, with loader plugins, campaign kinds and what every Datacol 7 DLL plu
 
 ## What Datacol 8 does not do
 
+- One exception: campaigns whose loader is `D5Plugin_Chrome.dll` run in versions newer than 8.0.33. The program turns the plugin's scenario into the scenario of the built-in browser when it opens the campaign.
 - Compiled DLL plugins of Datacol 7 (imported with "Импорт плагина", chosen in the "Плагин" lists: loader, field, links, start URLs, areas, export, before export, at the end). They are skipped; a campaign whose loader is such a plugin does not start. Do not try to make them work: rebuilding them for Datacol 8 is a paid service of the Datacol team (support below). Many of them can be replaced by a dynamic C# plugin or a built-in feature: `plugins-datacol8.md` says which.
 - Proxy checker campaigns of Datacol 7 (`.prch`) do not open; Datacol 8 has its own kind "Проверка прокси" (`.pxc`).
 - Export by an Internet Explorer scenario (use the browser export scenario instead).

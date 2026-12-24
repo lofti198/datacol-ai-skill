@@ -1,6 +1,6 @@
 ---
 name: datacol
-description: Build, fix and check Datacol web scraper campaigns for Datacol 7 (.par files) and Datacol 8 (.dc8 files, campaign kinds such as Google and Yandex Maps, Telegram, Instagram, price monitoring, data from text through AI, index check, proxy check, YouTube subtitles), and help users move from Datacol 7 to Datacol 8. Use when the user mentions Datacol, a .par or .dc8 campaign, a parser that stopped collecting data (empty fields, wrong price, no links, 403, captcha), wants a new campaign for a site, needs a C# field/loader/export plugin for Datacol, asks what Datacol 8 can do, which campaign to use for a task, how to run one campaign after another or on a schedule, or asks about installing Datacol 8, its license or moving campaigns and plugins from Datacol 7. Works with the campaign files directly or drives Datacol 8 through its MCP server.
+description: Build, fix and check Datacol web scraper campaigns for Datacol 7 (.par files) and Datacol 8 (.dc8 files, campaign kinds such as Google and Yandex Maps, Telegram, Instagram, price monitoring, data from text through AI, index check, proxy check, YouTube subtitles), and help users move from Datacol 7 to Datacol 8. Use when the user mentions Datacol, a .par or .dc8 campaign, a parser that stopped collecting data (empty fields, wrong price, no links, 403, captcha), wants a new campaign for a site, needs a C# field/loader/export plugin for Datacol, asks what Datacol 8 can do, which campaign to use for a task, how to run one campaign after another or on a schedule, how to watch a site for new ads and get them in Telegram, or asks about installing Datacol 8, its license or moving campaigns and plugins from Datacol 7. Works with the campaign files directly or drives Datacol 8 through its MCP server.
 ---
 
 # Datacol campaigns (.par and .dc8)
@@ -12,7 +12,7 @@ Datacol is a Windows desktop web scraper. One scraping job is a **campaign**. Th
 
 All settings, their names and meaning are the same in both versions; this file and `references/par-format.md` describe them in the `.par` (XML) form. For Datacol 8 read `references/datacol8.md` as well: file format, folders, kinds, MCP, plugin differences, what Datacol 8 does not do. For questions about moving from Datacol 7 (install, license, transferring campaigns, DLL plugins): `references/migration-dc7-to-dc8.md`.
 
-**What to run for the user's task** (which campaign kind, chains, schedule, blocked sites, scrolling, characteristics in columns): the folder `program/`, start with `program/README.md`. Read it whenever the user describes a goal and not a broken campaign, and offer the simplest way the program already has before building a parser.
+**What to run for the user's task** (which campaign kind, chains, schedule, watching for new ads, results in Telegram, blocked sites, scrolling, characteristics in columns): the folder `program/`, start with `program/README.md`. Read it whenever the user describes a goal and not a broken campaign, and offer the simplest way the program already has before building a parser.
 
 You can read and edit campaign files as text, and the user opens them in Datacol to run them.
 
@@ -66,7 +66,7 @@ Only official extensions from Anthropic or OpenAI, never third-party copies. If 
 | `loaderSetting` | Загрузка страниц | How pages are loaded: plain HTTP or built-in browser, user agents, proxies, cookies, success HTTP codes, browser scenario |
 | `dns` | Сбор ссылок | Start URLs, which pages to collect links from, link areas (XPath), link filters, depth |
 | `ddgs` | Сбор данных | Which pages are data pages, data areas (one page = one row, or many rows per page), the **fields** |
-| `des` | Экспорт | Excel / CSV (custom format) / MySQL / WordPress / plugin export, file names, FTP upload |
+| `des` | Экспорт | Excel / CSV (custom format) / MySQL / WordPress / Telegram (Datacol 8) / plugin export, file names, FTP upload |
 | `dbs` | Основные / Очередь | Limits, retries, valid/invalid page regexes, queue and history behaviour |
 | `dynamicPluginEngineSetting` | Плагины | Campaign-level C# plugins: link processing, pre-export, finish, page load, proxy load |
 | `ThreadNumber`, `WaitingTime` | Основные | Threads and pause between requests (ms) |
@@ -79,7 +79,7 @@ Details for every important field: `references/par-format.md`. Plugins: `referen
 2. On each loaded page it collects links only inside link areas (`dns/GatherLinksAreaXPathes`, XPath) if they are set, otherwise from the whole page, then filters them (`PageUrlToGatherLinksFromMatchRules`, `NaviLinkFilter`) and puts them in the queue. `GatherLinksMode=in` keeps it on the same domain.
 3. A page is a **data page** if its URL passes `ddgs/PageUrlToGatherDataFromMatchRules` (and the code rules). On data pages fields are extracted.
 4. `ddgs/RangesMode`: `ALL_PAGE` = one result row per page (product card). `AREAS` = the page is split by `RangeHarvestXpathes` into blocks, one row per block (listing with many items). In `AREAS` mode, fields with `FieldType=static` are taken from the whole page and repeated on every row (for example category name).
-5. Each field: XPath (`Xpathes`) and/or regex (`CutStrings`, value is capture group 1 by default) -> tag handling (`TagsProcessingMode`) -> replaces (`FieldReplaces`) -> optional C# field plugin -> checks (`FieldNecessary`, `ValueNotEmpty`). If a necessary field is empty, the row is dropped.
+5. Each field: XPath (`Xpathes`) and/or regex (`CutStrings`, the group is `CutStringsRegexGroup`: 0, the default, is the whole match, so set 1 for a regex with a capture group) -> tag handling (`TagsProcessingMode`) -> replaces (`FieldReplaces`) -> optional C# field plugin -> checks (`FieldNecessary`, `ValueNotEmpty`). If a necessary field is empty, the row is dropped.
 6. Rows are exported (`des`).
 
 ## Workflow: new campaign for a site

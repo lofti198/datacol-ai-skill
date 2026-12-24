@@ -5,6 +5,7 @@
 | Goods, ads, articles, any data from a site | Site parser; first look at the ready samples in the campaign tree |
 | Companies of a city: phones, addresses, sites | "Организации из Google Maps" or "Организации из Яндекс Карт" |
 | Emails and phones from company sites | Maps first, then a chain: column with the site -> the sample parser `email-parser` or `phone-parser` |
+| To know at once about new ads or goods on a site | Site parser that remembers pages + schedule + Telegram: `recipes.md`, sample `olx.ua-novye` |
 | Prices of competitors for my goods | "Мониторинг цен" |
 | New purchase prices from supplier files | "Мониторинг цен" with "Прайсы поставщиков"; for the JTL-Wawi shop system "Цены поставщиков для JTL-Wawi" |
 | Columns (price, city, phone) out of free text: posts, ads, descriptions | "Данные из текста (нейросеть)", often as the second campaign of a chain |
@@ -22,14 +23,14 @@ They are copied into the campaigns folder at the first start. Offer one before b
 | Folder | Samples | Notes |
 |---|---|---|
 | root | demo | laptops of a test shop, the quickest first run |
-| ad-parsers | auto.ria.com, olx.ua, olx.pl, craigslist.org, work.ua-jobs, farpost.ru | auto.ria opens the phone with a click; olx.pl comes without phones; farpost.ru needs its pauses, the site blocks fast requests |
+| ad-parsers | auto.ria.com, olx.ua, olx.ua-novye, olx.pl, craigslist.org, work.ua-jobs, farpost.ru | auto.ria opens the phone with a click; olx.ua-novye watches for new ads and sends them to Telegram (newer than 8.0.33); olx.pl comes without phones; farpost.ru needs its pauses, the site blocks fast requests |
 | contact-parsers | zoon.ru, yandex-directory, email-parser, phone-parser, 11880.com | zoon.ru takes everything from the list pages and needs its pauses; 11880.com is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
 | content-parsers | articles-parser, content-by-urls, forum-parser, wikipedia.org | forum-parser is made for XenForo forums (start: mmgp.com) |
 | news-parsers | newsru.com | |
 | seo-parsers | title-keywords-description-h1-h2-h3, whois, google-search | whois takes domains, one per line; google-search is set to "Мой Chrome", a robot check is answered by the user |
 | shop-parsers | rozetka.com.ua, amazon.com-tovar, ebay.com, etsy.com | ebay needs a visible browser window; etsy is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
 
-farpost.ru, zoon.ru and olx.pl come with the version after 8.0.31. VK, AliExpress and Taobao samples are not shipped.
+farpost.ru, zoon.ru and olx.pl come with versions newer than 8.0.31. VK, AliExpress and Taobao samples are not shipped.
 
 ## Kinds: input and settings
 
