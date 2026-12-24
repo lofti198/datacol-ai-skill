@@ -23,14 +23,14 @@ They are copied into the campaigns folder at the first start. Offer one before b
 | Folder | Samples | Notes |
 |---|---|---|
 | root | demo | laptops of a test shop, the quickest first run |
-| ad-parsers | auto.ria.com, olx.ua, olx.ua-novye, olx.pl, craigslist.org, work.ua-jobs, farpost.ru | auto.ria opens the phone with a click; olx.ua-novye watches for new ads and sends them to Telegram (newer than 8.0.33); olx.pl comes without phones; farpost.ru needs its pauses, the site blocks fast requests |
-| contact-parsers | zoon.ru, yandex-directory, email-parser, phone-parser, 11880.com | zoon.ru takes everything from the list pages and needs its pauses; 11880.com is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
+| ad-parsers | auto.ria.com, olx.ua, olx.ua-novye, olx.pl, craigslist.org, work.ua-jobs, farpost.ru, autoscout24.de, kleinanzeigen.de-novye | auto.ria opens the phone with a click; olx.ua-novye watches for new ads and sends them to Telegram (newer than 8.0.33); olx.pl comes without phones; farpost.ru needs its pauses, the site blocks fast requests |
+| contact-parsers | zoon.ru, herold.at, yandex-directory, email-parser, phone-parser, 11880.com | zoon.ru takes everything from the list pages and needs its pauses; 11880.com is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
 | content-parsers | articles-parser, content-by-urls, forum-parser, wikipedia.org | forum-parser is made for XenForo forums (start: mmgp.com) |
 | news-parsers | newsru.com | |
 | seo-parsers | title-keywords-description-h1-h2-h3, whois, google-search | whois takes domains, one per line; google-search is set to "Мой Chrome", a robot check is answered by the user |
 | shop-parsers | rozetka.com.ua, amazon.com-tovar, ebay.com, etsy.com | ebay needs a visible browser window; etsy is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
 
-farpost.ru, zoon.ru and olx.pl come with versions newer than 8.0.31. VK, AliExpress and Taobao samples are not shipped.
+farpost.ru, zoon.ru and olx.pl come with versions newer than 8.0.31; herold.at (Austrian directory with phones and e-mails), autoscout24.de and kleinanzeigen.de-novye (watches for new ads) with versions newer than 8.0.33. VK, AliExpress and Taobao samples are not shipped.
 
 ## Kinds: input and settings
 
