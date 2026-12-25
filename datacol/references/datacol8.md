@@ -1,6 +1,6 @@
 # Datacol 8 reference
 
-Checked against version 8.0.42, 25 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
+Checked against version 8.0.43, 25 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
 
 ## How to tell which version the user has
 
@@ -89,14 +89,14 @@ Setting values: lines take an array of strings (`"dns/GatherLinksAreaXPathes": [
 
 What the agent leaves to the user, because only the window has it: sign-ins (Datacol, Google, sites in "Мой Chrome"), AI keys, the Telegram bot, shared proxy sets, the schedule, starting a chain.
 
-One full example, names of the arguments included (up to 8.0.42 a wrong argument name is ignored without an error):
+One full example, names of the arguments included (from 8.0.43 a wrong argument name is refused and nothing is done; before that it is ignored without an error):
 
 1. `create_campaign` `{"name": "books", "kind": "parser", "input": ["https://books.toscrape.com/"], "link_mode": "IN", "link_xpaths": ["//article[@class='product_pod']//h3/a", "//li[@class='next']/a"], "fields": [{"name": "Название", "xpath": "//h1"}, {"name": "Цена", "xpath": "//div[contains(@class,'product_main')]/p[@class='price_color']"}], "add_url_field": true}`. Without `add_url_field` there is no URL column. It turns Excel on.
 2. `set_settings` `{"campaign": "books", "values": {"des/ExportExcel": false, "ddgs/PageUrlToGatherDataFromMatchRules/ExistStrings": ["/catalogue/.+_\\d+/index"], "ddgs/PageUrlToGatherDataFromMatchRules/isRegex": true}}`: data only from the pages of books. One field: `{"campaign": "books", "data_field": "Цена", "values": {"FieldNecessary": true}}`.
 3. `start_run` `{"campaign": "books", "result_limit": 15}`. Check that `result_limit` in the answer is 15 and not null, otherwise the run goes over the whole site: `stop_run`.
 4. `run_status`, `get_results`, `get_log` with `{"run_id": "..."}`.
 
-`get_campaign` of a parser is long (about 200 settings); versions newer than 8.0.42 take `"filter": "Proxy"`. Captions can come in English: give the user the Russian names from this skill.
+`get_campaign` of a parser is long (about 200 settings); from 8.0.43 add `"filter": "Proxy"` to get only the settings with this text in the path, caption or section. Captions can come in English: give the user the Russian names from this skill.
 
 Good flow with MCP: create the campaign, `start_run` with a limit of 10-20 results, read `get_results` and `get_log`, fix XPath with `set_settings` or `add_data_field`, run again, then tell the user the campaign name to open in the program.
 

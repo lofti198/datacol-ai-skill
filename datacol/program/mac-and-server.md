@@ -8,7 +8,7 @@ The same program with windows: campaign tree, wizard, settings, runs, schedule, 
 
 - First start: macOS warns about an unknown developer. macOS 14 and older: right click on the program, "Открыть", "Открыть" again. macOS 15 and newer: "Системные настройки" -> "Конфиденциальность и безопасность" -> "Все равно открыть".
 - The Picker works in a separate Chrome window, so Google Chrome or Edge must be installed.
-- No icon near the clock: the window is minimised to the Dock. The code of plugins has no colouring.
+- No icon near the clock: the window is minimised to the Dock.
 - VPN: do not promise it on a Mac, it was not checked there.
 
 ## Server (Linux or Mac, no window)
@@ -20,7 +20,7 @@ A console program `datacol8`. The campaign is made on a computer with the window
 | `./datacol8 login` | Sign-in. It prints an address: the user opens it on their own computer, signs in, then copies the whole address `http://127.0.0.1...` of the page that does not open and pastes it into the console |
 | `./datacol8 license` | Shows the license |
 | `./datacol8 run shop.dc8 --results 10 --quiet` | Runs a campaign, here with a limit for a trial |
-| `./datacol8 key openai` | Stores a key of an AI service (also `anthropic`, `deepseek`, `gemini`); the user pastes it when asked |
+| `./datacol8 key openai` | Stores a key of an AI service (also `anthropic`, `deepseek`, `gemini`, from 8.0.43 `pexels` for photos of posts); the user pastes it when asked |
 
 - Every day at 6:00: `crontab -e`, line `0 6 * * * $HOME/datacol8/datacol8 run $HOME/campaigns/shop.dc8 --quiet`.
 - Results and logs are in `~/Datacol`. Folders such as `D:\...` from the settings do not exist there, those files go to `~/Datacol` too.

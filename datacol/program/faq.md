@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.42, 25 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.43, 25 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 

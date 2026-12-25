@@ -85,6 +85,7 @@ Kind "Публикация постов" (from 8.0.35, WordPress from 8.0.41). I
 - **Telegram:** the bot of the program ("Программа" -> "Оповещения в Telegram...") must be an administrator of the channel; `TelegramChannel` = `@name`.
 - **WordPress:** the user makes an application password in the blog ("Пользователи" -> "Профиль" -> "Пароли приложений") and types it in the settings tab "WordPress". Title, text, categories and tags can use columns: `%Название%`. Pictures go into the media library. "Черновик" is on at first.
 - **Facebook, Instagram:** through Chrome where the user is signed in. The sites do not allow automatic actions and may restrict the account.
+- **No picture of its own** (from 8.0.43): "Подобрать картинку по словам" (`PictureWords`), for example `%Название%` or just `кофе`. One photo per post from the free photo bank Pexels, its author is named in the post. It needs the user's own free Pexels key: "Программа" -> "Ключи AI...", row "Pexels, фото к постам". Empty = no search. Nothing found: the post goes out without a picture (not to Instagram, which needs one). It does not download pictures in bulk: the rules of Pexels forbid it.
 - `MaxPosts` per run, the rest goes out in the next runs, nothing twice. With the schedule this gives several posts a day.
 - "Показать мне перед публикацией" asks about each post. Unattended publishing by schedule needs it off: only the user decides that, after a few posts they have seen.
 
