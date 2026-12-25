@@ -1,6 +1,6 @@
 # Moving from Datacol 7 to Datacol 8
 
-Use this file to answer questions about switching from Datacol 7 to Datacol 8. Written for Datacol 8 version 8.0.16. Menu items and window texts are quoted exactly as the program shows them (in Russian). Answer the user in their language, in plain words.
+Use this file to answer questions about switching from Datacol 7 to Datacol 8. Written for Datacol 8 version 8.0.42. Menu items and window texts are quoted exactly as the program shows them (in Russian). Answer the user in their language, in plain words.
 
 ## In short
 
@@ -13,7 +13,7 @@ Use this file to answer questions about switching from Datacol 7 to Datacol 8. W
 
 1. Installer: https://updates.web-data-extractor.net/datacol8/Datacol8-win-Setup.exe
 2. The installer is not signed yet, so Windows SmartScreen may warn. The user clicks "Подробнее", then "Выполнить в любом случае" (wording as Windows shows it, may differ by Windows version).
-3. Datacol 8 finds new versions itself: at the bottom of the window it shows "Доступна версия ...: установить".
+3. Datacol 8 finds new versions itself and asks whether to update; by hand: "Программа" -> "Проверить обновления".
 4. Campaigns that load pages through a browser need Microsoft Edge or Google Chrome installed. Without them browser campaigns do not start.
 
 Datacol 8 keeps its files apart from Datacol 7, in `%APPDATA%\Datacol8`; campaigns are in `%APPDATA%\Datacol8\Campaigns`.
@@ -22,7 +22,7 @@ Datacol 8 keeps its files apart from Datacol 7, in `%APPDATA%\Datacol8`; campaig
 
 1. At start Datacol 8 asks to sign in: with Google or with a code sent by email.
 2. Sign in with the email the Datacol 7 license was bought for: the license is found by it, no code needed.
-3. Bought Datacol 7 for a different email: open "Лицензия", click "Покупали Datacol 7 на другую почту?", enter the activation code from the purchase email in "Код активации Datacol 7" and click "Привязать код". The license moves to the signed-in account.
+3. Bought Datacol 7 for a different email: open "Программа" -> "Лицензия...", click "Покупали Datacol 7 на другую почту?", enter the activation code from the purchase email and click "Привязать код". The license moves to the signed-in account.
 4. The Datacol 7 license file (`license.dat`) is not needed: Datacol 8 does not use it. Never open or copy license files anyway.
 
 Without a license Datacol 8 works as a demo: it collects everything, but after the first 100 rows every value longer than 7 characters is cut and ends with `***`.
@@ -61,8 +61,8 @@ Back to Datacol 7: right-click the campaign, "Экспорт кампании...
 
 1. **Datacol 7 DLL plugins** (installed with "Импорт плагина" and picked in the "Плагин" lists: loader, field, link, start URL and export plugins). They are built for Datacol 7 and do not work in Datacol 8. The campaign runs, the plugin is skipped with a warning in the log. If the plugin loaded the pages, the campaign does not start. **Reworking plugins for Datacol 8 is a paid service of the Datacol team: send the user to support.** Do not promise to port a DLL plugin yourself; you may offer to check whether the job can be done with XPath, regex or a dynamic plugin instead.
 2. **Queue and history** (the `.db` file next to the `.par`) are not copied. To continue an unfinished run, copy `<name>.db` by hand into the Datacol 8 folder where `<name>.dc8` is. Datacol 8 continues from the Datacol 7 queue.
-3. **Datacol 7 program settings**: proxy lists and program options. They are set again in Datacol 8. The schedule moves separately: in the "Расписание" window press "Импорт из Datacol 7..." and pick the Datacol 7 `Scheduler.xml`. Imported tasks are added switched off; the user turns on the needed ones once the campaigns are in Datacol 8.
-4. **Proxy checker campaigns** (`.prch`): Datacol 8 has no such campaigns.
+3. **Datacol 7 program settings**: proxy lists and program options. They are set again in Datacol 8. The schedule moves separately: in the "Расписание" window press "Импорт из Datacol 7...": it takes the tasks of the Windows scheduler and the inner schedule of Datacol 7. Nothing found and Datacol 7 was started as administrator: start Datacol 8 the same way once and repeat. Imported tasks are added switched off; the user turns on the needed ones once the campaigns are in Datacol 8.
+4. **Proxy checker campaigns** (`.prch`) do not open. Datacol 8 has its own kind "Проверка прокси" (`.pxc`).
 5. **Export by an Internet Explorer scenario**: skipped in Datacol 8. Use export by a browser scenario (Edge or Chrome) instead.
 
 ## If something does not work

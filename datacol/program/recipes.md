@@ -8,7 +8,8 @@ In the program: choose the first campaign, in its settings on the right turn on 
 
 - A parser gets the column as its start pages. Other kinds get it as their input.
 - "Мониторинг цен" and "Данные из текста" can also take the whole table.
-- Links passed as a column: a link without the site (`/product/36`) becomes a full address in versions newer than 8.0.33; in older ones collect full links.
+- Links passed as a column: a link without the site (`/product/36`) becomes a full address.
+- Chain on another computer: put all its files into the campaigns folder; from 8.0.37 the next campaign is found by its name even if the subfolders differ.
 - It is possible to pass nothing and only start the next campaign. "Цены поставщиков для JTL-Wawi" takes only that.
 - The file of the second campaign keeps its own input; the passed data is used for this run only.
 - The next campaign does not start if the user stopped the first one or it ended with an error.
@@ -26,27 +27,30 @@ Examples:
 | Emails of companies of a city | Google Maps or Yandex Maps | the column with the site | `email-parser` sample |
 | Catalog in two steps | parser that collects product links | the column with the link | parser of the product page |
 | Ads from Telegram as a table | Telegram messages | the column with the text | Данные из текста: "Цена: число", "Город", "Телефон" |
+| Collected news into my channel or blog | parser or Telegram messages | the whole table | Данные из текста ("Текст: перескажи своими словами") -> the whole table -> Публикация постов |
 
 ## Every morning by itself
 
-"Расписание" -> "Добавить": the campaign, "По интервалу" (from seconds to days) or "По времени". The program must be running. "Для планировщика Windows..." shows how to start it from the Windows scheduler. For prices turn on "Отмечать изменения цен с прошлого запуска" (`TrackChanges`) so the changes since the last run are visible.
+"Расписание" -> "Добавить": the campaign, "По интервалу" (from seconds to days) or "По времени" (hours `6,18`, minutes `0`). The program must be open, "Сворачивать в трей" keeps it out of the way. "Для планировщика Windows..." shows how to start it from the Windows scheduler. For prices turn on "Отмечать изменения цен с прошлого запуска" (`TrackChanges`) so the changes since the last run are visible.
 
 ## Watch a site for new ads and get them in Telegram
 
-For "tell me as soon as a new ad appears". Ready sample: `ad-parsers\olx.ua-novye` (in versions newer than 8.0.33); for another site copy it and change the start page, the links and the fields.
+For "tell me as soon as a new ad appears". Ready samples: `ad-parsers\kleinanzeigen.de-novye` (reads only the list) and `ad-parsers\olx.ua-novye` (opens every ad); for another site copy it and change the start page, the links and the fields.
 
 How it works: every run opens the list page, follows only the ads it has not seen before, takes their fields and ends in a few seconds. The schedule starts it again and again.
 
-**Faster way, when the list already shows everything needed** (name, price, place, link): do not open the ads at all. Collect the rows from the list page itself (`ddgs/RangesMode` = `AREAS`) and set `dbs/OnlyNewRowsField` = the name of a field that is different for every row, best of all the ad number, else its URL. Each run then takes one request and gives only the rows it has not given before. Points 2-4 below are not needed in this case. In the window: "Очередь и история" -> "Только новые строки, отличать по полю". "Newer than 8.0.33" applies here too.
+**Faster way, when the list already shows everything needed** (name, price, place, link): do not open the ads at all. Collect the rows from the list page itself (`ddgs/RangesMode` = `AREAS`) and set `dbs/OnlyNewRowsField` = the name of a field that is different for every row, best of all the ad number, else its URL. Each run then takes one request and gives only the rows it has not given before. Points 2-4 below are not needed in this case. In the window: "Очередь и история" -> "Только новые строки, отличать по полю". `dbs/OnlyNewRowsBreak` (from 8.0.35) = minutes: after a longer break the run only remembers what is there and does not send a pile of old rows. `dbs/UniqueRowsField` is a different setting: it removes repeats inside one run.
 
 The interval of the schedule is not the delay of the ad: many sites put new ads into the list in batches. Measure it: run the campaign often for several minutes and compare the publication time on the page with the time of the run, before promising any speed.
+
+**Once a day into a Google table instead of Telegram:** the same campaign, `des/ExportGoogleSheets` = `APPEND` (the user signs in to Google once, see below), `des/ExportTelegram` = `NO`, and in "Расписание" "По времени", hours `7`, minutes `0`. Every morning only the new rows are added at the end.
 
 What the campaign needs when it opens every ad (paths of the settings):
 1. Start page = the list or the search with the newest first (`dns/StartingUrlsList`).
 2. `dbs/HandleHistoryAndQueue` = `true` (remember the pages) and `dbs/StartingUrlAlways` = `true` (open the list every time). Without the second one the next run has nothing to do.
 3. `dns/GatherLinksAreaXPathes`: only the ads themselves, without paid ones on top. `dns/Depth` = `1`, so the run does not walk through the other list pages.
 4. The link of one ad must always look the same, or it will come again as new. If the site adds a changing tail (`?reason=...`, `#...`), cut it: `dns/linkCutStrings` = `href="([^"?]+)`, or `dns/CutAfterSharp` = `true`.
-5. `WaitingTime` = `1000`, `des/RuntimeExport` = `true`, `des/ExportTelegram` = `ROWS`. Excel off: its file is written anew by every run and would hold only the last new ads. To keep everything, use the own format with `des/RewriteFile` = `false`: new lines are added to the file.
+5. `WaitingTime` = `1000` (how long the run waits for new links before it ends), `des/RuntimeExport` = `true`, `des/ExportTelegram` = `ROWS`. Excel off: its file is written anew by every run and would hold only the last new ads. To keep everything, use the own format with `des/RewriteFile` = `false`: new lines are added to the file.
 
 What the user does:
 1. Connects the bot once: "Программа" -> "Оповещения в Telegram...".
@@ -58,24 +62,56 @@ Test through MCP or by hand: run it twice in a row. The second run must give onl
 
 ## Results and notices in Telegram
 
-Versions newer than 8.0.33. One bot of the user for the whole program: "Программа" -> "Оповещения в Telegram...", the token from @BotFather, then "Подключить" and Start in Telegram. The user types the token in the program; never ask for it in chat.
+One bot of the user for the whole program: "Программа" -> "Оповещения в Telegram...", the token from @BotFather, then "Подключить" and Start in Telegram. The user types the token in the program; never ask for it in chat.
 
 - **Notices:** the end of a run, problems, starts by schedule; each has its own checkbox in that window.
-- **Results:** in the campaign settings "Экспорт" -> "Форматы" -> "Telegram": "Файлом Excel" or "Строками в сообщениях" (`des/ExportTelegram` = `NO`, `FILE`, `ROWS`). With rows, the first 20 of a run come as messages and the rest as one file. Other campaign kinds have the same setting next to "Выгружать в Excel" (`ExportTelegram`).
+- **Results:** in the campaign settings "Экспорт" -> "Форматы" -> "Telegram": "Файлом Excel" or "Строками в сообщениях" (`des/ExportTelegram` = `NO`, `FILE`, `ROWS`). With rows, the first 20 of a run come as messages and the rest as one file. Other campaign kinds have the same setting next to "Выгружать в Excel" (`ExportTelegram`). "Подключить группу" in the bot window sends everything to a group, so the whole team sees it.
 - Notices by e-mail are set in each parser: "Общие" -> "Уведомления на почту".
+
+## Results in Google Sheets and Google Docs
+
+From 8.0.40, for every campaign kind.
+
+1. The user signs in once: "Программа" -> "Google Таблицы..." -> "Войти в Google", and ticks the access to files. Datacol sees only the files it works with itself. The agent cannot do this step.
+2. "Экспорт" -> "Google Таблицы": "Добавлять строки в конец" or "Заменять все строки" (`des/ExportGoogleSheets` = `APPEND` or `REPLACE`; in other kinds `ExportGoogleSheets`). The program makes the table itself at the first run and then writes into the same one; the link is in the log.
+3. "Google Документы" for articles (`des/ExportGoogleDocs`): `ROWS` = a document per row in a folder with the name of the campaign, `ONE` = one document per run. Template (`des/GoogleDocsTemplate`): `<h1>%Название%</h1>%Описание%`.
+
+The user may move columns and add their own: rows go under their names. Nothing appeared: the reason is in the log, most often the sign-in or the missing tick for files. Excel is saved in any case.
+
+## Publish what was collected
+
+Kind "Публикация постов" (from 8.0.35, WordPress from 8.0.41). It takes a table with "Текст" and "Картинка" or the results of the previous campaign.
+
+- **Telegram:** the bot of the program ("Программа" -> "Оповещения в Telegram...") must be an administrator of the channel; `TelegramChannel` = `@name`.
+- **WordPress:** the user makes an application password in the blog ("Пользователи" -> "Профиль" -> "Пароли приложений") and types it in the settings tab "WordPress". Title, text, categories and tags can use columns: `%Название%`. Pictures go into the media library. "Черновик" is on at first.
+- **Facebook, Instagram:** through Chrome where the user is signed in. The sites do not allow automatic actions and may restrict the account.
+- `MaxPosts` per run, the rest goes out in the next runs, nothing twice. With the schedule this gives several posts a day.
+- "Показать мне перед публикацией" asks about each post. Unattended publishing by schedule needs it off: only the user decides that, after a few posts they have seen.
+
+The older way from any campaign, "Экспорт" -> "WordPress", works through XML-RPC, which some blogs switch off.
+
+## Pictures described by AI
+
+From 8.0.42, kind "Данные из текста". A table with a column of pictures (an address or a path to a file; jpg, png, webp, gif up to 7 MB), "Первая строка - заголовки" on, `Pictures` = `true`; the column is found by itself or set in `PictureColumn`. Fields: "Описание: что на картинке, одним предложением", "Теги: через запятую". The model must be able to read pictures. A picture that did not load is named in the column "Примечание", the other rows go on.
+
+## Articles from many different sites
+
+One field, type "Специальное значение" -> "Текст статьи" (`FieldType` = `spec`, `SpecValueType` = `ARTICLE`, from 8.0.40): the program finds the main text of any page without XPath. Sample: `content-parsers\articles-parser`.
 
 ## The site does not open: 403, 429, a robot check
 
 Go through this in order, one change at a time:
 1. Look at the log and at the page the browser shows. A block is not an XPath problem.
-2. Fewer threads and longer pauses.
+2. 1-2 threads and a pause of 3 to 8 seconds: "Пауза между загрузками, секунд" (`dbs/Interval` = `3`, `dbs/IntervalTo` = `8`). `WaitingTime` is not a pause.
 3. The parser loads without a browser: turn the browser on.
-4. Browser "Мой Chrome": the user's Google Chrome in a normal window with a separate Datacol profile. Sign-ins stay, robot checks pass better, and the user can answer a check in the window. "Открыть мой Chrome" lets them sign in before the run. Proxies and User-Agent of the campaign do not apply there.
-   There is also "Мой Chrome через расширение" (`loaderSetting/BrowserEngine` = `ChromeExtension`, from 8.0.33): pages open in the user's ordinary Chrome with the sign-ins they already have. It needs the Datacol extension once: the button "Подключить расширение" shows the steps. During the run Chrome shows a bar about debugging, "Отмена" on it stops the run. Chrome 125 or newer. Proxies and User-Agent do not apply there either.
+4. Browser "Мой Chrome": the user's Google Chrome in a normal window with a separate Datacol profile. Sign-ins stay, robot checks pass better, and the user can answer a check in the window. "Открыть мой Chrome" lets them sign in before the run. Proxies and User-Agent of the campaign do not apply there. From 8.0.36 both kinds of "Мой Chrome" are chosen right in the list "Загрузчик".
+   There is also "Мой Chrome через расширение" (`loaderSetting/BrowserEngine` = `ChromeExtension`): pages open in the user's ordinary Chrome with the sign-ins they already have. It needs the Datacol extension once: the button "Подключить расширение" shows the steps. During the run Chrome shows a bar about debugging, "Отмена" on it stops the run. Chrome 125 or newer. Proxies and User-Agent do not apply there either.
 5. Proxies: check them with "Проверка прокси" on that very site, save the working ones as a set, choose the set in the campaign.
 6. VPN: "Все настройки" -> "Загрузка" -> "VPN": NordVPN, Mullvad, Windows VPN connections or own command; countries, one per line; change after so many pages or when the site refuses. It changes the address of the whole computer, and only one such campaign runs at a time. Settings: `loaderSetting/VpnProgram`, `VpnPlaces`, `VpnEveryPages`, `VpnOnBlock`.
 
-Datacol does not solve captchas by itself.
+So that blocked pages are not lost: "Возвращать страницы с ошибкой в очередь" (`dbs/ReputPagesToQueue` = `true`, `dbs/MaxQueueReputs` = `3`), and a text of the block page in `dbs/InvalidRegexes`.
+
+Datacol does not solve robot checks by itself. A step "Действие пользователя" in the browser scenario stops the run and tells the user what to do in the window. Some sites close themselves from any automatic collection: say so.
 
 ## Endless scroll and "show more"
 
@@ -83,7 +119,7 @@ For a parser with the browser there is a checkbox right in the main settings, "�
 
 ## Characteristics of a product, each in its own column
 
-One field with an XPath of the whole characteristics block (a table or a list), then in the field settings "Теги" -> "Характеристики: название и значение" (`TagsProcessingMode` = `SPECS`). In Excel every characteristic gets its own column. For this "Экспортировать по ходу работы" must be off. Databases and own formats get them as one column.
+One field with an XPath of the whole characteristics block (a table or a list), then in the field settings "Теги" -> "Характеристики: название и значение" (`TagsProcessingMode` = `SPECS`). In Excel every characteristic gets its own column. Before 8.0.41 "Экспортировать по ходу работы" must be off for this; from 8.0.41 Excel is written at the end of the run anyway. Databases and own formats get them as one column.
 
 ## Compare my prices with competitors
 
@@ -93,7 +129,7 @@ One field with an XPath of the whole characteristics block (a table or a list), 
 
 ## Numbers and long texts in Excel
 
-An Excel cell holds 32 767 characters. For long articles use the "Свой формат" export (CSV or text) as well.
+Postal codes, phones and long codes keep their zeros, "+" and digits (from 8.0.37). More than a million rows go to several sheets (from 8.0.40). An Excel cell holds 32 767 characters. For long articles use the "Свой формат" export (CSV or text) as well.
 
 ## Move a campaign to another computer
 

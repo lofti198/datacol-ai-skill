@@ -37,7 +37,7 @@ Used in `FieldReplaces` (one field), `GlobalReplacesAfterDataGather` (all fields
 
 | Node | Meaning |
 |---|---|
-| `WaitingTime` | Pause between requests in one thread, ms |
+| `WaitingTime` | How long a free thread waits for new links in the queue, ms (default 5000). When nothing comes, the run ends. Not a pause between requests: that is `dbs/Interval` and `dbs/IntervalTo`, in seconds |
 | `ThreadNumber` | Parallel threads. Lower it (1-3) for sites that block |
 | `settingsFileFullPath` | Filled by Datacol, leave empty |
 
@@ -46,7 +46,7 @@ Used in `FieldReplaces` (one field), `GlobalReplacesAfterDataGather` (all fields
 | Node | Meaning / typical values |
 |---|---|
 | `LoaderType` | `STANDARD` (HTTP), `BROWSER` (built-in Chromium), `PLUGIN` (C# load plugin). Seen in real campaigns; check the UI if unsure |
-| `UseCefsharpAsLoader` | `true` = use the built-in Chromium (CefSharp) browser engine |
+| `UseCefsharpAsLoader` | `true` = use the built-in Chromium (CefSharp) browser engine. Datacol 7 only: Datacol 8 needs just `LoaderType` = `BROWSER` and takes `BrowserEngine` |
 | `DisableImages`, `DisableJavascript` | Browser options. Keep JS on for modern sites |
 | `ShowBrowserForm` | Show the browser window while parsing (useful for debugging) |
 | `BrowserApplicationWaitTimeout` | Seconds to wait for the browser page |
@@ -98,7 +98,8 @@ Other action and condition types exist (click, input, wait for element). Build t
 | `GenerateStartingUrls`, `StartingUrlsUseFormula`, `FormulaForStaringUrlGeneration` | Generate start URLs by formula (page numbers, search terms) |
 | `Depth` | Link depth from start pages |
 | `PageUrlToGatherLinksFromMatchRules`, `PageCodeToGatherLinksFromMatchRules` | On which pages (by URL / by page code) to collect links |
-| `GatherLinksMode` | `in` = same site only |
+| `GatherLinksMode` | `all`, `IN` (same site only), `OUT` (other sites), `notcollect`; small or capital letters do not matter |
+| `MatchStringList` (in `dns` and in `ddgs`) | Short form of the address rule: the page address must contain one of the lines. The full form is `PageUrlToGather...MatchRules` |
 | `GatherLinksAreaXPathes` | XPaths of link areas or links themselves. Empty = whole page |
 | `GatherLinksAreaRegexes` | Same with regex |
 | `NaviLinkFilter` | Filter for collected links |
@@ -124,11 +125,11 @@ Other action and condition types exist (click, input, wait for element). Build t
 |---|---|
 | `DataFieldName` | Column name |
 | `FieldType` | `standard`; `static` (in AREAS mode: taken from the whole page, same for every row); `spec` (special value, see `SpecValueType`) |
-| `SpecValueType` | For `spec` fields: `URL` (page URL), `PAGECODE` (whole page code), others such as last URL or load date. Ignored for standard fields |
+| `SpecValueType` | For `spec` fields: `URL` (page URL), `DOMAIN`, `PAGECODE` (whole page code), `AREACODE` (code of the range), `LOAD_DATE`, `LOAD_TIME`, `URLLAST` (last URL), `LINK_TO_REFERER`, `RESP_CODE`; `ARTICLE` = main text of the page, only Datacol 8 from 8.0.40. Ignored for standard fields |
 | `Xpathes` | XPath list. Several entries = alternatives |
 | `CutStrings` | Regex list applied to the XPath result (or to the page code if no XPath). Value = group `CutStringsRegexGroup` (default 0 = the whole match; set 1 for the first capture group) |
 | `SearchRegexInXpathResults` | Apply regex inside XPath results |
-| `TagsProcessingMode` | `REMOVE` (strip tags), `SAVE` (keep HTML), allowed tags in `AllowedTags` |
+| `TagsProcessingMode` | `REMOVE` (strip tags), `SAVE` (keep HTML), `SAVE_SPECIFIED` (keep the tags in `AllowedTags`); `SPECS` = characteristics of a product, name and value, only Datacol 8 |
 | `FieldReplaces` | Replaces for this field |
 | `StaticFieldValueSelectMode`, `StaticFieldValuesUniteString` | When XPath finds several nodes: which to take (`ALL`, `FIRST`, `LAST`, range) and the join string |
 | `FieldNecessary` | `true`: row is dropped if the field is empty. Use only for 1-2 key fields (name, URL) |
@@ -153,7 +154,7 @@ Other action and condition types exist (click, input, wait for element). Build t
 | Node | Meaning |
 |---|---|
 | `PagesPerParsing`, `ResultsPerParsing` | Limits per run (0 = no limit). Handy for test runs |
-| `MaximumDemoResults` | Limit of the demo version |
+| `MaximumDemoResults` | How many last rows the program window shows (Datacol 8: "Результатов в окне программы"). It does not limit the collection |
 | `ValidRegexes` | Page is valid only if its code matches (for example a footer id). Protects from saving block pages |
 | `InvalidRegexes` | Page is invalid if its code matches (captcha or block text) |
 | `ReputPagesToQueue`, `MaxQueueReputs` | Put failed/invalid pages back into the queue, max retries |

@@ -1,0 +1,32 @@
+# Datacol 8 on a Mac and on a server
+
+State: 25 December 2026. Both are test versions. They are not on the download page: the user asks support for them (https://t.me/datacol_support). Datacol 7 has neither.
+
+## Mac
+
+The same program with windows: campaign tree, wizard, settings, runs, schedule, Picker, updates. The same `.dc8` files. Two builds: Apple M1 and newer, and Intel.
+
+- First start: macOS warns about an unknown developer. macOS 14 and older: right click on the program, "Открыть", "Открыть" again. macOS 15 and newer: "Системные настройки" -> "Конфиденциальность и безопасность" -> "Все равно открыть".
+- The Picker works in a separate Chrome window, so Google Chrome or Edge must be installed.
+- No icon near the clock: the window is minimised to the Dock. The code of plugins has no colouring.
+- VPN: do not promise it on a Mac, it was not checked there.
+
+## Server (Linux or Mac, no window)
+
+A console program `datacol8`. The campaign is made on a computer with the window, its file is copied to the server and started by a command, usually from cron. There is no Picker and no creation of campaigns there.
+
+| Command | What it does |
+|---|---|
+| `./datacol8 login` | Sign-in. It prints an address: the user opens it on their own computer, signs in, then copies the whole address `http://127.0.0.1...` of the page that does not open and pastes it into the console |
+| `./datacol8 license` | Shows the license |
+| `./datacol8 run shop.dc8 --results 10 --quiet` | Runs a campaign, here with a limit for a trial |
+| `./datacol8 key openai` | Stores a key of an AI service (also `anthropic`, `deepseek`, `gemini`); the user pastes it when asked |
+
+- Every day at 6:00: `crontab -e`, line `0 6 * * * $HOME/datacol8/datacol8 run $HOME/campaigns/shop.dc8 --quiet`.
+- Results and logs are in `~/Datacol`. Folders such as `D:\...` from the settings do not exist there, those files go to `~/Datacol` too.
+- Chains work: keep the files of the chain in the same subfolders.
+- A server counts as one more computer: while it works, the program on the other computer is signed out.
+- "Couldn't find a valid ICU package": `sudo apt install -y libicu-dev`.
+- Browser campaigns need Google Chrome on the server and run hidden. "Мой Chrome" and the extension do not work there: add `--engine playwright`.
+- Not available on a server: Google sign-in (Sheets, Docs, uploading to YouTube), shared proxy sets and notices of the program window, VPN programs of Windows. Proxies written in the campaign itself work.
+- Telegram campaigns ask for the login code in the console, so the first run is made by hand.

@@ -5,7 +5,7 @@ Always find out first: does the page Datacol loads contain the data at all? Ask 
 ## Field is empty on all rows
 
 - Markup changed: open the current page code, find the value, write a new XPath. Prefer `id`, `itemprop`, `data-*`, stable class names.
-- Value is rendered by JavaScript: with the HTTP loader it is not in the code. Switch to the browser loader (`LoaderType=BROWSER`, `UseCefsharpAsLoader=true`) or take the value from a JSON block in the page with a regex (`CutStrings`).
+- Value is rendered by JavaScript: with the HTTP loader it is not in the code. Switch to the browser loader (`LoaderType=BROWSER`, in Datacol 7 also `UseCefsharpAsLoader=true`) or take the value from a JSON block in the page with a regex (`CutStrings`).
 - XPath is right in the browser DevTools but empty in Datacol: DevTools shows the DOM after scripts and adds `tbody`; Datacol may see the raw HTML. Remove `tbody` from paths, check the raw code.
 - The value is split across tags, for example price `132<span>,80 zl</span>`: take the parent element and remove tags (`TagsProcessingMode=REMOVE`), then clean with replaces.
 
@@ -30,8 +30,8 @@ Use `FieldReplaces`: `&nbsp;` -> nothing, currency text -> nothing, regex `[\s 
 
 Symptoms: empty fields everywhere, HTTP 403/429 in the log, the saved page code contains a captcha or block text, only a few hundred bytes long.
 
-- Lower `ThreadNumber` to 1-2 and raise `WaitingTime` (for example 3000-8000 ms).
-- Use the browser loader, keep JavaScript on.
+- Lower `ThreadNumber` to 1-2 and set a pause between page loads: `dbs/Interval` = `3`, `dbs/IntervalTo` = `8` (seconds). `WaitingTime` is not a pause.
+- Use the browser loader, keep JavaScript on. Datacol 8: then "Мой Chrome" or "Мой Chrome через расширение", where the user can answer a check.
 - Use proxies (`UseProxy=true`, list of the user's proxies). Residential proxies help more than datacenter ones for strong protection.
 - Add `InvalidRegexes` with block markers (`Just a moment`, `Attention Required`, `verify you are human`, `captcha`) and `ValidRegexes` with a marker of a real page (a footer id), set `ReputPagesToQueue=true` and `MaxQueueReputs` 3-10: blocked pages go back to the queue instead of producing empty rows.
 - Remove 403/429 from `HttpCodesSuccess` if present: otherwise block pages count as success and are processed as data.
@@ -41,7 +41,7 @@ Symptoms: empty fields everywhere, HTTP 403/429 in the log, the saved page code 
 
 - A field with `FieldNecessary=true` was empty on those pages. Leave it only on name/URL.
 - `PageUrlToGatherDataFromMatchRules` excludes some product URLs.
-- Limits in `dbs` (`ResultsPerParsing`, `PagesPerParsing`, demo limit `MaximumDemoResults`).
+- Limits in `dbs` (`ResultsPerParsing`, `PagesPerParsing`). The window shows only the last rows (`MaximumDemoResults`), all rows are in the file.
 - History is kept between runs (`HandleHistoryAndQueue`): already processed URLs are skipped. Clear history or use a copy of the campaign for a full rerun.
 
 ## Garbled text

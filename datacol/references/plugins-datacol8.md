@@ -64,7 +64,7 @@ Datacol 7 DLL plugins are recognised in a campaign by a file name in the "Пла
 | A whole job in a plugin (Wordstat, Avito phones, Google Maps-like tasks) | any | see the rows above | if a Datacol 8 campaign kind already does the job (Google Maps, Instagram followers, price monitoring, Telegram, YouTube subtitles), suggest it; a new kind is made by the Datacol team |
 
 Rules for answering:
-1. Never promise that a Datacol 7 DLL plugin will run in Datacol 8. It will not, in any form. Only `D5Plugin_Chrome.dll` needs no rework: versions newer than 8.0.33 turn its scenario into a built-in browser scenario.
+1. Never promise that a Datacol 7 DLL plugin will run in Datacol 8. It will not, in any form. Only `D5Plugin_Chrome.dll` needs no rework: Datacol 8 (from 8.0.34) turns its scenario into a built-in browser scenario.
 2. When a dynamic plugin or a built-in feature really does the same job, say so, write it, and tell the user what to check (the same rows and values as Datacol 7 on 10-20 results).
 3. When it is not one to one (the table says "the Datacol team", or you are not sure the result will be the same), name exactly what does not move and why, and suggest ordering the rework from the Datacol team: support@web-data-extractor.net, https://t.me/datacol_support. Do not try to rebuild loader plugins or campaign kinds yourself: they are .NET 8 DLLs built against the program's own libraries.
 4. Without the plugin source you cannot know what an old DLL did. Ask the user what the plugin did (or what the results looked like) before choosing a way forward.
