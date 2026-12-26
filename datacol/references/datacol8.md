@@ -1,6 +1,6 @@
 # Datacol 8 reference
 
-Checked against version 8.0.43, 25 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
+Checked against version 8.0.46, 26 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
 
 ## How to tell which version the user has
 
@@ -81,13 +81,13 @@ Datacol 8 is also an MCP server: `Datacol8.exe mcp`. If the user works in Claude
 
 Tools: `list_kinds`, `list_campaigns`, `create_campaign` (any kind; for the parser start URLs and fields with XPath at once), `get_campaign` (all settings with path, caption and value; passwords hidden), `set_input`, `set_settings` (by path; an unknown path saves nothing), `add_data_field`, `start_run` (in the background, optional result limit for a test), `run_status`, `pause_run`, `resume_run`, `stop_run`, `answer_question` (login code, captcha text), `get_results`, `get_log`.
 
-Limits: the agent sees only the runs it started; a run started in the program window is not visible to it, and the window does not show runs the agent started. A run started by the agent does not start the next campaign of a chain. Results also go to the campaign export (Excel and so on), logs to `Документы\Datacol_Logs`.
+Limits: the agent sees only the runs it started; a run started in the program window is not visible to it, and the window does not show runs the agent started. From 8.0.44 a run started by the agent goes on with the next campaign of a chain (`des/LaunchNextParser`): `run_status` of the finished run then has `next_run_id`. With `result_limit` the next campaign is not started unless `next_campaigns` is `true`, so a trial does not reach a campaign that publishes. Results also go to the campaign export (Excel and so on), logs to `Документы\Datacol_Logs`.
 
 Runs started by the agent use the browser chosen in the campaign (`loaderSetting/BrowserEngine`). The export works as in the window: a test run writes into the user's Telegram, Google table, database or blog. Turn these off while testing (`des/ExportTelegram`, `des/ExportGoogleSheets`, `des/ExportGoogleDocs` = `NO`; `des/ExportMySQL`, `des/ExportWP` = `false`) and back on at the end, and tell the user you did it. Never start "Публикация постов" or "Публикация видео на YouTube" as a test without the user's yes: these runs publish. The schedule cannot be set through MCP.
 
 Setting values: lines take an array of strings (`"dns/GatherLinksAreaXPathes": ["//a[@class='next']"]`), other values as `get_campaign` shows them. `create_campaign` with `link_mode`: `all`, `IN` (same site), `OUT`, `notcollect`. A data field is changed with `set_settings` and `data_field` = its name (`TagsProcessingMode`, `CutStrings`, `FieldReplaces` and so on).
 
-What the agent leaves to the user, because only the window has it: sign-ins (Datacol, Google, sites in "Мой Chrome"), AI keys, the Telegram bot, shared proxy sets, the schedule, starting a chain.
+What the agent leaves to the user, because only the window has it: sign-ins (Datacol, Google, sites in "Мой Chrome"), AI keys, the Telegram bot, shared proxy sets, the schedule.
 
 One full example, names of the arguments included (from 8.0.43 a wrong argument name is refused and nothing is done; before that it is ignored without an error):
 

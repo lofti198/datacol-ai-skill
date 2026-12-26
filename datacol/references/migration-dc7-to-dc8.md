@@ -1,13 +1,13 @@
 # Moving from Datacol 7 to Datacol 8
 
-Use this file to answer questions about switching from Datacol 7 to Datacol 8. Written for Datacol 8 version 8.0.43. Menu items and window texts are quoted exactly as the program shows them (in Russian). Answer the user in their language, in plain words.
+Use this file to answer questions about switching from Datacol 7 to Datacol 8. Written for Datacol 8 version 8.0.46. Menu items and window texts are quoted exactly as the program shows them (in Russian). Answer the user in their language, in plain words.
 
 ## In short
 
 1. Datacol 8 is installed next to Datacol 7 and changes nothing in it. Datacol 7 can stay.
 2. The license is tied to an account: sign in to Datacol 8 with the email the Datacol 7 license was bought for.
 3. At the first start Datacol 8 offers to copy the Datacol 7 campaigns itself.
-4. Datacol 7 DLL plugins do not work in Datacol 8. Reworking plugins for Datacol 8 is a paid service of the Datacol team: send the user to support (contacts at the end).
+4. Datacol 7 DLL plugins do not work in Datacol 8. Two of them are not needed any more, their campaigns work without the DLL: `D5Plugin_Chrome.dll` (browser scenario, from 8.0.34) and `D5Plugin_ContentParser.dll` (text of an article, from 8.0.44). Reworking plugins for Datacol 8 is a paid service of the Datacol team: send the user to support (contacts at the end).
 
 ## Installing
 

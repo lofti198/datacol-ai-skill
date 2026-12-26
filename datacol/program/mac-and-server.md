@@ -1,6 +1,6 @@
-# Datacol 8 on a Mac and on a server
+# Datacol 8 on a Mac, on Linux and on a server
 
-State: 25 December 2026. Both are test versions. They are not on the download page: the user asks support for them (https://t.me/datacol_support). Datacol 7 has neither.
+State: 26 December 2026. All are test versions. They are not on the download page: the user asks support for them (https://t.me/datacol_support). Datacol 7 has none of them.
 
 ## Mac
 
@@ -10,6 +10,13 @@ The same program with windows: campaign tree, wizard, settings, runs, schedule, 
 - The Picker works in a separate Chrome window, so Google Chrome or Edge must be installed.
 - No icon near the clock: the window is minimised to the Dock.
 - VPN: do not promise it on a Mac, it was not checked there.
+
+## Linux with windows
+
+The same program as on a Mac, for 64-bit Linux on Intel or AMD with a desktop and Google Chrome (checked on Ubuntu).
+
+- Install: `curl -fsSL https://updates.web-data-extractor.net/datacol8/linux/install.sh | sh`. No administrator password; the program appears in the menu of programs, its folder is `~/.local/opt/datacol8`, results are in `~/Datacol`.
+- The Picker works in a separate Chrome window. There is no icon near the clock.
 
 ## Server (Linux or Mac, no window)
 

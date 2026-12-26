@@ -3,6 +3,8 @@
 | The user wants | Take |
 |---|---|
 | Goods, ads, articles, any data from a site | Site parser; first look at the ready samples in the campaign tree |
+| Goods, cars, flats from a list, without opening each page | A ready sample that reads the list: `allegro.pl-katalog`, `otomoto.pl`, `olx.kz`, `kaspi.kz`, `avito.ru-nedvizhimost` |
+| Tenders of Kazakhstan | Samples in `tender-parsers` |
 | Companies of a city: phones, addresses, sites | "Организации из Google Maps" or "Организации из Яндекс Карт" |
 | Emails and phones from company sites | Maps first, then a chain: column with the site -> the sample parser `email-parser` or `phone-parser` |
 | To know at once about new ads or goods on a site | Site parser that remembers pages + schedule + Telegram: `recipes.md`, sample `olx.ua-novye` |
@@ -11,8 +13,12 @@
 | Columns (price, city, phone) out of free text: posts, ads, descriptions | "Данные из текста (нейросеть)", often as the second campaign of a chain |
 | Posts and comments of Telegram channels, who writes there | "Сообщения каналов и групп Telegram" |
 | Members of a Telegram group | "Участники групп Telegram" |
+| Which Telegram channels and groups exist on a topic | "Поиск каналов и групп Telegram" (from 8.0.44) |
+| Reviews of places with texts and the owner's replies | "Отзывы Google Maps" (from 8.0.44) |
 | Followers of an Instagram profile | "Подписчики Instagram" |
 | Text of YouTube videos | "Субтитры YouTube" |
+| Videos of a channel or of a search with views and dates; channels with subscribers | "Видео и каналы YouTube" (from 8.0.44) |
+| Comments under YouTube videos | "Комментарии YouTube" (from 8.0.44) |
 | New posts in a Telegram channel, WordPress blog, Facebook or Instagram | "Публикация постов" |
 | Upload videos to my YouTube channel | "Публикация видео на YouTube" |
 | Descriptions or tags for product pictures | "Данные из текста (нейросеть)" with "Смотреть картинки" |
@@ -21,19 +27,22 @@
 
 ## Ready samples in the campaign tree
 
-They are copied into the campaigns folder at the first start. Offer one before building a parser: the user changes the start pages and runs it. State of the check: 24 December 2026; sites change, so test with 3-5 results first.
+They are copied into the campaigns folder at the first start. Offer one before building a parser: the user changes the start pages and runs it. State of the check: 24-26 December 2026; sites change, so test with 3-5 results first.
 
 | Folder | Samples | Notes |
 |---|---|---|
 | root | demo | laptops of a test shop, the quickest first run |
-| ad-parsers | auto.ria.com, olx.ua, olx.ua-novye, olx.pl, craigslist.org, work.ua-jobs, farpost.ru, autoscout24.de, kleinanzeigen.de-novye | auto.ria opens the phone with a click; olx.ua-novye and kleinanzeigen.de-novye watch for new ads and send them to Telegram; olx.pl comes without phones; farpost.ru needs its pauses, the site blocks fast requests |
-| contact-parsers | zoon.ru, herold.at, golocal.de, yandex-directory, email-parser, phone-parser, 11880.com | zoon.ru takes everything from the list pages and needs its pauses; 11880.com is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
+| ad-parsers | avito.ru-nedvizhimost, olx.kz (both from 8.0.45), otomoto.pl (from 8.0.46), auto.ria.com, olx.ua, olx.ua-novye, olx.pl, craigslist.org, work.ua-jobs, farpost.ru, autoscout24.de, kleinanzeigen.de-novye | auto.ria opens the phone with a click; olx.ua-novye and kleinanzeigen.de-novye watch for new ads and send them to Telegram; olx.pl comes without phones; farpost.ru needs its pauses, the site blocks fast requests |
+| contact-parsers | zoon.ru, herold.at, golocal.de, yandex-directory, yandex-directory-contacts (from 8.0.45), email-parser, phone-parser, 11880.com | zoon.ru takes everything from the list pages and needs its pauses; 11880.com is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
 | content-parsers | articles-parser, content-by-urls, forum-parser, wikipedia.org | forum-parser is made for XenForo forums (start: mmgp.com) |
 | news-parsers | interfax.ru | before 8.0.40 it was newsru.com, a site without news since 2021 |
 | seo-parsers | title-keywords-description-h1-h2-h3, whois, google-search | whois takes domains, one per line; google-search is set to "Мой Chrome", a robot check is answered by the user |
-| shop-parsers | rozetka.com.ua, amazon.com-tovar, ebay.com, etsy.com | ebay needs a visible browser window; etsy is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
+| tender-parsers | zakup.sk.kz, eep.mitwork.kz, ets-tender.kz (from 8.0.46) | tender portals of Kazakhstan: subject, sum, dates; the start pages have a page range such as `page={1,5}`, change its numbers for more pages |
+| shop-parsers | allegro.pl-katalog (from 8.0.46), kaspi.kz (from 8.0.45), rozetka.com.ua, amazon.com-tovar, ebay.com, etsy.com | ebay needs a visible browser window; etsy is set to "Мой Chrome", the site refuses a plain browser; not tested yet that way |
 
 herold.at is an Austrian and golocal.de a German directory. From 8.0.40 the program updates the samples the user has not changed and adds new ones; a changed sample stays as it is. VK, AliExpress and Taobao samples are not shipped.
+
+avito.ru-nedvizhimost, allegro.pl-katalog and yandex-directory-contacts work in the user's ordinary Chrome: the extension is connected once ("Подключить расширение" in the main settings) and Chrome must be open. avito, allegro, otomoto and kaspi take the rows from the list and do not open the ads or products; avito and otomoto do not collect phones.
 
 ## Kinds: input and settings
 
@@ -46,20 +55,24 @@ Every kind has its own file with its own root element. Create them in the progra
 | Парсер сайтов (`parser`) | `.dc8` | start pages | fields, links to follow, browser, export | for sites that build pages with JavaScript: the browser |
 | Организации из Google Maps (`google-maps`) | `.gmaps` | search queries: кафе, стоматология | `Center` (from 8.0.40 also a city name: `Минск, Беларусь`), `RadiusKm`, `CellKm`, `Language`, pause | Edge or Chrome |
 | Организации из Яндекс Карт (`yandex-maps`) | `.ymaps` | search queries | `Center`, `RadiusKm`, `CellKm`, pause (15-30 seconds by default, do not shorten it) | Edge or Chrome |
+| Отзывы Google Maps (`google-reviews`, from 8.0.44) | `.greviews` | links to places, or search words: стоматология Казань | `Browser`, `SignedIn`, `ReviewsLimit` (0 = all), `PlacesLimit` (places taken for a line of words), `Authors`, pauses | without a Google sign-in Google gives only 5 reviews per place |
 | Мониторинг цен (`price-monitor`) | `.pmc` | a table from Excel: product, our price or our link, then links of competitors | `MatrixFile`, `Rules` (price XPath for a site), `PriceLists` (supplier files), `SuggestPrice`, `BelowPercent`, `MinMarkup`, `Rounding`, `SkipOutOfStock`, `TrackChanges`, `KeepDates` | - |
 | Цены поставщиков для JTL-Wawi (`supplier-prices`) | `.spc` | none, two files in the settings | `PriceFile`, `ArticleFile`, `Discount1`, `UpdateSales` | an article export from JTL |
 | Данные из текста (`ai-text`) | `.ait` | texts, or a table from Excel, or the results of the previous campaign | `Fields` ("Цена: число", one per line), `Several`, `TextsFile`, `TextColumns`, `Pictures`, `PictureColumn` (from 8.0.42), `Provider`, `Model`, `RowsLimit` | the user's own key of an AI service: "Программа" -> "Ключи AI..." |
 | Сообщения Telegram (`telegram-messages`) | `.tgc` | channels and groups | `Days` or `DateFrom`/`DateTo`, `Keywords`, `ExcludeWords`, `OnlyNew`, `Comments`, `DownloadMedia`, `AuthorsReport` (who wrote and how many messages) | own Telegram account, api_id and api_hash |
+| Поиск каналов и групп Telegram (`telegram-search`, from 8.0.44) | `.tgs` | search words, one request per line | `What` (channels, groups or both), `MinMembers`, `Descriptions`, pauses | the same |
 | Участники Telegram (`telegram-members`) | `.tgm` | groups | `FromMessages`, `Unique`, `SkipBots` | the same |
 | Подписчики Instagram (`instagram-followers`) | `.igf` | profiles | `FollowersLimit`, `Contacts`, pauses | own Instagram accounts, signed in through the browser window |
 | Субтитры YouTube (`youtube-subtitles`) | `.yts` | videos, playlists, channels | `Languages`, `AutoSubtitles`, `ByPhrases` | the yt-dlp program |
+| Видео и каналы YouTube (`youtube-videos`, from 8.0.44) | `.ytv` | videos, playlists, channels or search words | `VideosLimit`, `ChannelsReport` (channels in a file of their own), `Pause` | the yt-dlp program |
+| Комментарии YouTube (`youtube-comments`, from 8.0.44) | `.ytc` | the same | `VideosLimit`, `CommentsLimit`, `RepliesLimit` (0 = no replies), `Order` (`top`, `new`), `Authors` | the yt-dlp program |
 | Публикация постов (`social-posts`) | `.psc` | posts, or a table with the columns "Текст" and "Картинка", or the results of the previous campaign | `Template` (`%Название%`), `PictureWords` (from 8.0.43), `Telegram` + `TelegramChannel`, `WordPress` + `WordPressSite` and others, `Facebook`, `Instagram`, `ShowFirst`, `MaxPosts`, pause in minutes | Telegram: the bot of the program as an admin of the channel; WordPress: an application password; Facebook and Instagram: sign-in in Chrome |
 | Публикация видео на YouTube (`youtube-upload`) | `.ytu` | video files or a folder; after `|` title, description, tags, time | `ClientFile`, `Privacy` (`private` by default), `Tags`, `Category`, `Again` | the user's own Google access file (JSON), steps: https://www.web-data-extractor.net/help/publikaciya-na-youtube |
 | Проверка индексации (`index-check`) | `.ixc` | pages or a sitemap address | `Google`, `Yandex`, `Limit`, `PauseFrom`, `PauseTo` | Google Chrome |
 | Проверка прокси (`proxy-check`) | `.pxc` | proxies: `host:port` or `host:port:login:password` | `FromSet`, `Type`, `Site`, `SaveTo` | - |
 
 Good to know:
-- **Maps:** columns are the name, category, address, phone, site, rating, number of reviews, opening hours, coordinates and link; Yandex Maps also gives social networks. Texts of reviews and e-mails are not collected (for e-mails: a chain with `email-parser`).
+- **Maps:** columns are the name, category, address, phone, site, rating, number of reviews, opening hours, coordinates and link; Yandex Maps also gives social networks. Texts of reviews are collected by "Отзывы Google Maps"; e-mails are not collected (for them: a chain with `email-parser`). From 8.0.45 new maps campaigns have `Browser` = `extension`: they work in the user's ordinary Chrome through the Datacol extension, so the sites limit them less. Until the extension is connected, the run goes in the browser of the program and says how to connect it. An empty `Browser` is the browser of the program.
 - **Telegram:** a closed group or channel works only if the user's account is already in it; the input is then its invite link or a link to any message there. Members are visible only when the group shows them.
 - **Index check:** opens Google Chrome with a separate Datacol profile. If the search engine asks to confirm that the user is not a robot, the user answers in the window within 5 minutes and the check goes on. "Не проверено" means the search engine did not answer, it does not mean "not in the index".
 - **Data from text:** the texts are sent to the AI service the user chose, and the service charges for it. Suggest `RowsLimit` 5-10 for the first try. Texts that were already read are not sent again.

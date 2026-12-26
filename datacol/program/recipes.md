@@ -18,7 +18,7 @@ In the program: choose the first campaign, in its settings on the right turn on 
 
 In the file (`.dc8` and `.par`): `des/LaunchNextParser` = `true`, `des/NextParserCampaignPath` = path of the next campaign inside the campaigns folder, `des/FieldToPassAsInputToNextParser` = name of the column, `*` for the whole table, empty to pass nothing.
 
-Through MCP: a run started with `start_run` does not start the next campaign. Run the second one yourself with `set_input` and `start_run`, or let the user start the chain in the window.
+Through MCP (from 8.0.44): `start_run` goes on with the next campaign, its run is `next_run_id` in `run_status`. A trial with `result_limit` stops after the first campaign unless you pass `next_campaigns`: `true`. The three chain settings are in `get_campaign` and `set_settings` of every kind. Before 8.0.44 run the second campaign yourself with `set_input` and `start_run`.
 
 Examples:
 
@@ -120,7 +120,7 @@ For a parser with the browser there is a checkbox right in the main settings, "�
 
 ## Characteristics of a product, each in its own column
 
-One field with an XPath of the whole characteristics block (a table or a list), then in the field settings "Теги" -> "Характеристики: название и значение" (`TagsProcessingMode` = `SPECS`). In Excel every characteristic gets its own column. Before 8.0.41 "Экспортировать по ходу работы" must be off for this; from 8.0.41 Excel is written at the end of the run anyway. Databases and own formats get them as one column.
+One field with an XPath of the whole characteristics block (a table or a list), then in the field settings "Теги" -> "Характеристики: название и значение" (`TagsProcessingMode` = `SPECS`). In Excel every characteristic gets its own column. Before 8.0.41 "Экспортировать по ходу работы" must be off for this; from 8.0.41 Excel is written at the end of the run anyway. Databases and own formats get them as one column. One characteristic of them (from 8.0.44): `%field name: characteristic%`, for example `%Характеристики: Цвет%`, in the own format, SQL, WordPress, a browser scenario and (from 8.0.45) Google Docs; empty if the product does not have it.
 
 ## Compare my prices with competitors
 
@@ -134,4 +134,4 @@ Postal codes, phones and long codes keep their zeros, "+" and digits (from 8.0.3
 
 ## Move a campaign to another computer
 
-Right click -> "Экспорт кампании...", then "Импорт кампании..." there (or drag the file onto the tree). A parser can also be exported as `.par` for Datacol 7; the other kinds exist only in Datacol 8.
+Right click -> "Экспорт кампании...", then "Импорт кампании..." there (or drag the file onto the tree). From 8.0.46: the arrow down above the list of campaigns -> "По ссылке..." takes a campaign from a web address, a `.zip` archive is imported as it is, and a file can be dropped anywhere on the window. If a campaign with this name exists, the new one gets a number, the old one is not touched. A parser can also be exported as `.par` for Datacol 7; the other kinds exist only in Datacol 8.
