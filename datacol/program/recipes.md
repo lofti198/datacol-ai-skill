@@ -130,7 +130,7 @@ One field with an XPath of the whole characteristics block (a table or a list), 
 
 ## Numbers and long texts in Excel
 
-Postal codes, phones and long codes keep their zeros, "+" and digits (from 8.0.37). More than a million rows go to several sheets (from 8.0.40). An Excel cell holds 32 767 characters. For long articles use the "Свой формат" export (CSV or text) as well.
+Postal codes, phones and long codes keep their zeros, "+" and digits (from 8.0.37). Dates with dots are always day.month.year on any Windows, "09/2008" stays text, whole numbers of 12 to 15 digits are shown in full and not as 1.6E+11 (from 8.0.48). More than a million rows go to several sheets (from 8.0.40). An Excel cell holds 32 767 characters. For long articles use the "Свой формат" export (CSV or text) as well.
 
 ## Move a campaign to another computer
 
