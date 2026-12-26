@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.46, 26 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.47, 26 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -36,6 +36,7 @@ State: version 8.0.46, 26 December 2026. Answer in the user's language, in one o
 | Move replaces from one field to another | In the replaces of the field there are "Импорт из файла..." and "Экспорт в файл..."; the whole field is copied with "Копировать" next to the list of fields (from 8.0.38). |
 | I cannot find a setting | The search at the top of the settings window (from 8.0.37). The arrow next to "Все настройки" leads straight to a section (from 8.0.41). |
 | I was sent a campaign, how do I open it? | Drop the file or the `.zip` archive anywhere on the window. If it is a link: the arrow down above the list of campaigns -> "По ссылке..." (from 8.0.46). |
+| "Мой Chrome через расширение": the tab opens, but the page is not collected | Another extension may show its own panel on this site: Chrome then takes Datacol off the page. Turn such extensions off while collecting (`chrome://extensions`), or choose the browser "Мой Chrome": it has a separate profile. |
 | My Datacol 7 plugin | C# code inside the campaign works. A DLL plugin does not: see `../references/plugins-datacol8.md`. |
 
 ## What is possible

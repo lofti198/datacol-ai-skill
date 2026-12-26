@@ -1,6 +1,6 @@
 # Moving from Datacol 7 to Datacol 8
 
-Use this file to answer questions about switching from Datacol 7 to Datacol 8. Written for Datacol 8 version 8.0.46. Menu items and window texts are quoted exactly as the program shows them (in Russian). Answer the user in their language, in plain words.
+Use this file to answer questions about switching from Datacol 7 to Datacol 8. Written for Datacol 8 version 8.0.47. Menu items and window texts are quoted exactly as the program shows them (in Russian). Answer the user in their language, in plain words.
 
 ## In short
 

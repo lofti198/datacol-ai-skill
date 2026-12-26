@@ -1,6 +1,6 @@
 # Datacol 8: what the program can do and how to advise the user
 
-Read this folder when the user asks "can Datacol do X", "what should I run for X", "how do I run one campaign after another", or when their task is bigger than one parser. State of the program: version 8.0.46, 26 December 2026. "From 8.0.40" means the feature appeared in that version. If the user does not see something described here, first ask for their version and suggest the update.
+Read this folder when the user asks "can Datacol do X", "what should I run for X", "how do I run one campaign after another", or when their task is bigger than one parser. State of the program: version 8.0.47, 26 December 2026. "From 8.0.40" means the feature appeared in that version. If the user does not see something described here, first ask for their version and suggest the update.
 
 - `choose-campaign.md`: which campaign to take for which task, all campaign kinds with their input and settings.
 - `recipes.md`: ready ways to solve common tasks: chains of campaigns, schedule, watching a site for new ads, results in Google Sheets, Telegram and WordPress, collect - rewrite - publish, blocked sites, endless scroll, characteristics in columns, supplier prices.
