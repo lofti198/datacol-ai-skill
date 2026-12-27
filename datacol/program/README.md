@@ -1,6 +1,6 @@
 # Datacol 8: what the program can do and how to advise the user
 
-Read this folder when the user asks "can Datacol do X", "what should I run for X", "how do I run one campaign after another", or when their task is bigger than one parser. State of the program: version 8.0.47, 26 December 2026. "From 8.0.40" means the feature appeared in that version. If the user does not see something described here, first ask for their version and suggest the update.
+Read this folder when the user asks "can Datacol do X", "what should I run for X", "how do I run one campaign after another", or when their task is bigger than one parser. State of the program: version 8.0.53, 27 December 2026. "From 8.0.40" means the feature appeared in that version. If the user does not see something described here, first ask for their version and suggest the update.
 
 - `choose-campaign.md`: which campaign to take for which task, all campaign kinds with their input and settings.
 - `recipes.md`: ready ways to solve common tasks: chains of campaigns, schedule, watching a site for new ads, results in Google Sheets, Telegram and WordPress, collect - rewrite - publish, blocked sites, endless scroll, characteristics in columns, supplier prices.
@@ -31,10 +31,10 @@ Read this folder when the user asks "can Datacol do X", "what should I run for X
 |---|---|
 | "Новая кампания" (Ctrl+N) | Choose the kind; for a parser a wizard helps to pick the fields on the page |
 | Settings under the input | The main settings; for a parser also the browser, scrolling and "Затем запустить другую кампанию" |
-| "Все настройки" (Ctrl+D) | Everything else, with a search at the top. The arrow next to the button leads straight to a section (from 8.0.41) |
+| "Все настройки" (Ctrl+D) | Everything else, with a search at the top. The "?" sign next to a setting opens a short hint; in the Russian window its link "Подробнее" leads to the right place of the help (parser: from 8.0.50, other kinds: from 8.0.53). The arrow next to the button leads straight to a section (from 8.0.41) |
 | Window of the results | Rows, log, "Открыть файл" (from 8.0.42), right click on a cell: copy, open the link. Several reports of one campaign are on tabs (from 8.0.42) |
 | "Папка результатов" | Shows the result file of the chosen run |
 | "Расписание" | Runs by time or interval, also every few seconds |
-| "Программа" | Language, theme, "Ключи AI...", "Наборы прокси...", "Наборы User-Agent...", "Настройки новых кампаний...", "Оповещения в Telegram...", "Google Таблицы..." (from 8.0.40), "Лицензия...", "Проверить обновления", "Скриншот для поддержки" |
+| "Программа" | Language, theme, "Ключи AI..." (from 8.0.51 also the keys of TMAPI and Apify), "Наборы прокси...", "Наборы User-Agent...", "Настройки новых кампаний...", "Оповещения в Telegram...", "Google Таблицы..." (from 8.0.40), "Лицензия...", "Проверить обновления", "Скриншот для поддержки" |
 | Arrow down above the campaign tree | Import a campaign from a file, a `.zip` or a link (from 8.0.46) |
 | Right click on the campaign tree | Copy, import, export, copy campaigns from Datacol 7 |

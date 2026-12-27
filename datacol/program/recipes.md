@@ -106,13 +106,13 @@ Go through this in order, one change at a time:
 2. 1-2 threads and a pause of 3 to 8 seconds: "Пауза между загрузками, секунд" (`dbs/Interval` = `3`, `dbs/IntervalTo` = `8`). `WaitingTime` is not a pause.
 3. The parser loads without a browser: turn the browser on.
 4. Browser "Мой Chrome": the user's Google Chrome in a normal window with a separate Datacol profile. Sign-ins stay, robot checks pass better, and the user can answer a check in the window. "Открыть мой Chrome" lets them sign in before the run. Proxies and User-Agent of the campaign do not apply there. From 8.0.36 both kinds of "Мой Chrome" are chosen right in the list "Загрузчик".
-   There is also "Мой Chrome через расширение" (`loaderSetting/BrowserEngine` = `ChromeExtension`): pages open in the user's ordinary Chrome with the sign-ins they already have. It needs the Datacol extension once: the button "Подключить расширение" shows the steps. During the run Chrome shows a bar about debugging, "Отмена" on it stops the run. Chrome 125 or newer. Proxies and User-Agent do not apply there either.
+   There is also "Мой Chrome через расширение" (`loaderSetting/BrowserEngine` = `ChromeExtension`): pages open in the user's ordinary Chrome with the sign-ins they already have. It needs the Datacol extension once: the button "Подключить расширение" shows the steps, the extension itself is already on the computer. During the run Chrome shows a bar about debugging, "Отмена" on it stops the run. Chrome 125 or newer. Proxies and User-Agent do not apply there either.
 5. Proxies: check them with "Проверка прокси" on that very site, save the working ones as a set, choose the set in the campaign.
 6. VPN: "Все настройки" -> "Загрузка" -> "VPN": NordVPN, Mullvad, Windows VPN connections or own command; countries, one per line; change after so many pages or when the site refuses. It changes the address of the whole computer, and only one such campaign runs at a time. Settings: `loaderSetting/VpnProgram`, `VpnPlaces`, `VpnEveryPages`, `VpnOnBlock`.
 
 So that blocked pages are not lost: "Возвращать страницы с ошибкой в очередь" (`dbs/ReputPagesToQueue` = `true`, `dbs/MaxQueueReputs` = `3`), and a text of the block page in `dbs/InvalidRegexes`.
 
-Datacol does not solve robot checks by itself. A step "Действие пользователя" in the browser scenario stops the run and tells the user what to do in the window. Some sites close themselves from any automatic collection: say so.
+Datacol does not solve robot checks by itself. A step "Действие пользователя" in the browser scenario stops the run and tells the user what to do in the window. Some sites close themselves from any automatic collection: say so. For some of them a paid data service has the data: kind "Данные через сервис" (from 8.0.51), list of sites in `choose-campaign.md`.
 
 ## Endless scroll and "show more"
 

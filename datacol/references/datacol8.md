@@ -1,10 +1,10 @@
 # Datacol 8 reference
 
-Checked against version 8.0.47, 26 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
+Checked against version 8.0.53, 27 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
 
 ## How to tell which version the user has
 
-- File extension: `.par` = Datacol 7 campaign. `.dc8` = Datacol 8 parser campaign. `.gmaps`, `.ymaps`, `.igf`, `.pmc`, `.spc`, `.ait`, `.ixc`, `.pxc`, `.tgm`, `.tgc`, `.yts`, `.ytu`, `.psc` = Datacol 8 campaigns of other kinds (table below).
+- File extension: `.par` = Datacol 7 campaign. `.dc8` = Datacol 8 parser campaign. `.gmaps`, `.ymaps`, `.igf`, `.pmc`, `.spc`, `.ait`, `.ixc`, `.pxc`, `.tgm`, `.tgc`, `.yts`, `.ytu`, `.psc`, `.greviews`, `.tgs`, `.ytv`, `.ytc`, `.dataservice` = Datacol 8 campaigns of other kinds (table below).
 - Folder: `%APPDATA%\Datacol7-64` = Datacol 7, `%APPDATA%\Datacol8` = Datacol 8. Both can exist on one computer: Datacol 8 installs next to Datacol 7.
 - Window: Datacol 8 asks to sign in (Google or a code by email) and shows the account email; Datacol 7 uses an activation code.
 - If none of this is known, ask once: "Datacol 7 or Datacol 8?".
@@ -66,7 +66,7 @@ Besides the site parser, Datacol 8 has campaign kinds with their own window and 
 | Сообщения каналов и групп Telegram | `.tgc`, root `TelegramMessagesCampaign` | `Channels`: @name, name or t.me link | `Days`, `DateFrom`, `DateTo`, `MessagesLimit`, `OnlyNew`, `Keywords`, `ExcludeWords`, `Comments`, `DownloadMedia`, `MediaFolder`, `MaxFileMb` | as above |
 | Субтитры YouTube | `.yts`, root `YouTubeSubtitlesCampaign` | `Links`: video, playlist or channel links | `Languages`, `AutoSubtitles`, `ByPhrases`, `VideosLimit`, `Pause`, `YtDlpPath`, `ExtraArguments` | the yt-dlp program |
 
-Roots of the newer kinds: `YandexMapsCampaign` (.ymaps), `SupplierPricesCampaign` (.spc), `AiTextCampaign` (.ait), `IndexCheckCampaign` (.ixc), `ProxyCheckCampaign` (.pxc), publishing posts (.psc) and uploading to YouTube (.ytu). Their settings: `../program/choose-campaign.md`.
+Roots of the newer kinds: `YandexMapsCampaign` (.ymaps), `SupplierPricesCampaign` (.spc), `AiTextCampaign` (.ait), `IndexCheckCampaign` (.ixc), `ProxyCheckCampaign` (.pxc), `DataServicesCampaign` (.dataservice), publishing posts (.psc) and uploading to YouTube (.ytu). Their settings: `../program/choose-campaign.md`.
 
 The Telegram kinds read a closed group or channel only when the user's account is already in it (invite link or a link to a message there). Accounts, api keys and login codes are entered by the user in the program; never ask for them in chat.
 
@@ -83,7 +83,7 @@ Tools: `list_kinds`, `list_campaigns`, `create_campaign` (any kind; for the pars
 
 Limits: the agent sees only the runs it started; a run started in the program window is not visible to it, and the window does not show runs the agent started. From 8.0.44 a run started by the agent goes on with the next campaign of a chain (`des/LaunchNextParser`): `run_status` of the finished run then has `next_run_id`. With `result_limit` the next campaign is not started unless `next_campaigns` is `true`, so a trial does not reach a campaign that publishes. Results also go to the campaign export (Excel and so on), logs to `Документы\Datacol_Logs`.
 
-Runs started by the agent use the browser chosen in the campaign (`loaderSetting/BrowserEngine`). The export works as in the window: a test run writes into the user's Telegram, Google table, database or blog. Turn these off while testing (`des/ExportTelegram`, `des/ExportGoogleSheets`, `des/ExportGoogleDocs` = `NO`; `des/ExportMySQL`, `des/ExportWP` = `false`) and back on at the end, and tell the user you did it. Never start "Публикация постов" or "Публикация видео на YouTube" as a test without the user's yes: these runs publish. The schedule cannot be set through MCP.
+Runs started by the agent use the browser chosen in the campaign (`loaderSetting/BrowserEngine`). The export works as in the window: a test run writes into the user's Telegram, Google table, database or blog. Turn these off while testing (`des/ExportTelegram`, `des/ExportGoogleSheets`, `des/ExportGoogleDocs` = `NO`; `des/ExportMySQL`, `des/ExportWP` = `false`) and back on at the end, and tell the user you did it. Never start "Публикация постов" or "Публикация видео на YouTube" as a test without the user's yes: these runs publish. The same for "Данные через сервис": its runs cost the user money. The schedule cannot be set through MCP.
 
 Setting values: lines take an array of strings (`"dns/GatherLinksAreaXPathes": ["//a[@class='next']"]`), other values as `get_campaign` shows them. `create_campaign` with `link_mode`: `all`, `IN` (same site), `OUT`, `notcollect`. A data field is changed with `set_settings` and `data_field` = its name (`TagsProcessingMode`, `CutStrings`, `FieldReplaces` and so on).
 
@@ -114,6 +114,7 @@ Full guide, with loader plugins, campaign kinds and what every Datacol 7 DLL plu
 - Compiled with the latest C# (Datacol 7: C# 5). Old code compiles unchanged; new code may use modern syntax.
 - `DynamicPluginData` (`ItemInfo`, `GlobalInfo`), `HtmlAgilityPack` and `LowLevel` are always available. From `LowLevel.extra` only `strip_tags`, `sc` and `GetAllLines` exist; if old code uses another `extra` function, rewrite it in plain C#.
 - Plugins run on several threads at once, as in Datacol 7: keep static fields thread-safe.
+- The settings window does not ask for the name of a plugin (from 8.0.50); `name` in the file only marks its lines in the log.
 - A plugin that throws or returns null leaves the value unchanged and writes the error to the log; the run goes on.
 - In the settings window each plugin block has "Проверить код" (compile and show errors with line numbers) and "Шаблон" (replace with a working template). Tell the user to press "Проверить код" after pasting your code.
 - DLLs a plugin needs: `%APPDATA%\Datacol8\DynamicPluginLibs`, then the Datacol 7 `DynamicPluginLibs`.

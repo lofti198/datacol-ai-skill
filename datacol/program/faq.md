@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.47, 26 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.53, 27 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -23,6 +23,7 @@ State: version 8.0.47, 26 December 2026. Answer in the user's language, in one o
 | The window shows only some rows | It shows the last rows, the file has all of them. The number: "Результатов в окне программы". |
 | Yesterday's file was replaced | Turn on "Добавлять дату и время к имени" ("Экспорт" -> "Excel"). |
 | Postal codes or phones lost zeros or "+" | Fixed in 8.0.37: update the program. |
+| The program broke off while saving Excel, is the old file lost? | From 8.0.53 no: the new file is written next to the old one and takes its place only when it is complete. |
 | Can it write to Google Sheets? | Yes, from 8.0.40, see `recipes.md`. |
 | There is no log file | "Все настройки" -> "Общие" -> "Ошибки и лог" -> "Писать лог в файл". Files are in `Документы\Datacol_Logs`; the button "Файл лога" in the results window opens the folder. |
 
@@ -35,6 +36,9 @@ State: version 8.0.47, 26 December 2026. Answer in the user's language, in one o
 | What pause should I set? | It depends on the site. If it refuses: 1-2 threads and "Пауза между загрузками" from 3 to 8 seconds. |
 | Move replaces from one field to another | In the replaces of the field there are "Импорт из файла..." and "Экспорт в файл..."; the whole field is copied with "Копировать" next to the list of fields (from 8.0.38). |
 | I cannot find a setting | The search at the top of the settings window (from 8.0.37). The arrow next to "Все настройки" leads straight to a section (from 8.0.41). |
+| What does a setting mean? | The "?" sign next to its name (from 8.0.50): a short hint, "Подробнее" opens the help. The help is in Russian, so the English and German windows show the hint without the link. |
+| A ready campaign stopped collecting | "Программа" -> "Проверить обновления": from 8.0.52 repaired ready campaigns come from the server without a new version. The user's start pages and export stay. A campaign with changed fields is not updated: take a fresh copy of the ready one. |
+| Where do I get the Chrome extension? | It is already on the computer with the program, nothing to download: choose the browser "Мой Chrome через расширение", "Подключить расширение", and follow the steps of the window. From 8.0.53 it shows the path to the folder. Steps with pictures: https://www.web-data-extractor.net/datacol-8/rasshirenie-chrome |
 | I was sent a campaign, how do I open it? | Drop the file or the `.zip` archive anywhere on the window. If it is a link: the arrow down above the list of campaigns -> "По ссылке..." (from 8.0.46). |
 | "Мой Chrome через расширение": the tab opens, but the page is not collected | Another extension may show its own panel on this site: Chrome then takes Datacol off the page. Turn such extensions off while collecting (`chrome://extensions`), or choose the browser "Мой Chrome": it has a separate profile. From 8.0.48 the log says so itself. |
 | My Datacol 7 plugin | C# code inside the campaign works. A DLL plugin does not: see `../references/plugins-datacol8.md`. |
@@ -46,6 +50,7 @@ State: version 8.0.47, 26 December 2026. Answer in the user's language, in one o
 | Phones of Telegram members or Instagram followers? | Only the ones people left open. Most hide them. |
 | How many people can be collected from Telegram? | There is no fixed number: Telegram limits requests per account. The program waits and takes the next account if there are several. Do not shorten the pauses. |
 | Does it solve captchas? | No robot checks. A captcha from a picture: the user types it, or an Antigate key of the user. "Мой Chrome" passes checks better, and the user can answer them in the window. |
+| Can it collect 1688, Taobao or AliExpress? | Yes, from 8.0.51, through the paid service TMAPI with the user's own key: "Новая кампания" -> "Интернет-магазины" -> "Данные через сервис (TMAPI, Apify)". |
 | Will it work with site X? | Look for a ready sample first, then try 3-5 results. Never promise before a trial. |
 | Is there a version for Mac or a server? | See `mac-and-server.md`. |
 
