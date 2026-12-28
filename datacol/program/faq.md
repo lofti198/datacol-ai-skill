@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.53, 27 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.57, 28 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -25,6 +25,8 @@ State: version 8.0.53, 27 December 2026. Answer in the user's language, in one o
 | Postal codes or phones lost zeros or "+" | Fixed in 8.0.37: update the program. |
 | The program broke off while saving Excel, is the old file lost? | From 8.0.53 no: the new file is written next to the old one and takes its place only when it is complete. |
 | Can it write to Google Sheets? | Yes, from 8.0.40, see `recipes.md`. |
+| What is the program doing now, is it stuck? | From 8.0.54 the bottom of the results window shows the current step and how many seconds it takes. The checkbox "Подробно" at the log writes every step there (all campaign kinds: from 8.0.56). These steps do not go to the log file. |
+| Can it send results to my site, CRM, n8n or Make? | Yes, from 8.0.54: "Экспорт" -> "Отправить на веб-адрес (API)", see `recipes.md`. |
 | There is no log file | "Все настройки" -> "Общие" -> "Ошибки и лог" -> "Писать лог в файл". Files are in `Документы\Datacol_Logs`; the button "Файл лога" in the results window opens the folder. |
 
 ## Setting up
@@ -32,7 +34,8 @@ State: version 8.0.53, 27 December 2026. Answer in the user's language, in one o
 | Question | Answer |
 |---|---|
 | Can I set defaults for all new campaigns? | "Программа" -> "Настройки новых кампаний...": folder for Excel, pauses, repeats and so on. Existing campaigns do not change. |
-| The price stands in two different places | One field, two XPaths: in the Picker "Добавить XPath" or Ctrl+click. The first one that finds a value is used, so the discount price goes first. |
+| The price stands in two different places | One field, two XPaths: in the Picker "Добавить XPath" or Ctrl+click. The first one that finds a value is used, so the discount price goes first. If the second place is only on another page: open that page in the Picker, then "Добавить XPath" and click (from 8.0.57; before that press "Добавить XPath" first and open the other page after it). |
+| The mobile version of the site is simpler | From 8.0.55 "Открывать страницы как на телефоне" ("Все настройки" -> "Загрузка" -> "Браузер", also in the wizard). Turn it on before choosing the fields: the mobile version has other XPaths. It needs the browser. |
 | What pause should I set? | It depends on the site. If it refuses: 1-2 threads and "Пауза между загрузками" from 3 to 8 seconds. |
 | Move replaces from one field to another | In the replaces of the field there are "Импорт из файла..." and "Экспорт в файл..."; the whole field is copied with "Копировать" next to the list of fields (from 8.0.38). |
 | I cannot find a setting | The search at the top of the settings window (from 8.0.37). The arrow next to "Все настройки" leads straight to a section (from 8.0.41). |
@@ -51,6 +54,7 @@ State: version 8.0.53, 27 December 2026. Answer in the user's language, in one o
 | How many people can be collected from Telegram? | There is no fixed number: Telegram limits requests per account. The program waits and takes the next account if there are several. Do not shorten the pauses. |
 | Does it solve captchas? | No robot checks. A captcha from a picture: the user types it, or an Antigate key of the user. "Мой Chrome" passes checks better, and the user can answer them in the window. |
 | Can it collect 1688, Taobao or AliExpress? | Yes, from 8.0.51, through the paid service TMAPI with the user's own key: "Новая кампания" -> "Интернет-магазины" -> "Данные через сервис (TMAPI, Apify)". |
+| Can it write to companies through the forms on their sites? | It fills the forms, the user sends each one: kind "Сообщения через формы сайтов" (from 8.0.54), see `choose-campaign.md`. |
 | Will it work with site X? | Look for a ready sample first, then try 3-5 results. Never promise before a trial. |
 | Is there a version for Mac or a server? | See `mac-and-server.md`. |
 

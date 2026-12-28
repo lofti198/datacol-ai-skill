@@ -1,10 +1,10 @@
 # Datacol 8 reference
 
-Checked against version 8.0.53, 27 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
+Checked against version 8.0.57, 28 December 2026. Datacol 8 is the rewrite of Datacol 7 (.NET 8, Windows; test versions for Mac and for servers without a window: `../program/mac-and-server.md`). The scraping logic and the campaign settings are the same as in Datacol 7: every section and field of `par-format.md` exists in Datacol 8 with the same names and meaning. What differs is the file format, the folders, the campaign kinds, the browser engine and the way an agent can drive the program.
 
 ## How to tell which version the user has
 
-- File extension: `.par` = Datacol 7 campaign. `.dc8` = Datacol 8 parser campaign. `.gmaps`, `.ymaps`, `.igf`, `.pmc`, `.spc`, `.ait`, `.ixc`, `.pxc`, `.tgm`, `.tgc`, `.yts`, `.ytu`, `.psc`, `.greviews`, `.tgs`, `.ytv`, `.ytc`, `.dataservice` = Datacol 8 campaigns of other kinds (table below).
+- File extension: `.par` = Datacol 7 campaign. `.dc8` = Datacol 8 parser campaign. `.gmaps`, `.ymaps`, `.igf`, `.pmc`, `.spc`, `.ait`, `.ixc`, `.pxc`, `.tgm`, `.tgc`, `.yts`, `.ytu`, `.psc`, `.greviews`, `.tgs`, `.ytv`, `.ytc`, `.dataservice`, `.cfc` = Datacol 8 campaigns of other kinds (table below).
 - Folder: `%APPDATA%\Datacol7-64` = Datacol 7, `%APPDATA%\Datacol8` = Datacol 8. Both can exist on one computer: Datacol 8 installs next to Datacol 7.
 - Window: Datacol 8 asks to sign in (Google or a code by email) and shows the account email; Datacol 7 uses an activation code.
 - If none of this is known, ask once: "Datacol 7 or Datacol 8?".
@@ -66,7 +66,7 @@ Besides the site parser, Datacol 8 has campaign kinds with their own window and 
 | Сообщения каналов и групп Telegram | `.tgc`, root `TelegramMessagesCampaign` | `Channels`: @name, name or t.me link | `Days`, `DateFrom`, `DateTo`, `MessagesLimit`, `OnlyNew`, `Keywords`, `ExcludeWords`, `Comments`, `DownloadMedia`, `MediaFolder`, `MaxFileMb` | as above |
 | Субтитры YouTube | `.yts`, root `YouTubeSubtitlesCampaign` | `Links`: video, playlist or channel links | `Languages`, `AutoSubtitles`, `ByPhrases`, `VideosLimit`, `Pause`, `YtDlpPath`, `ExtraArguments` | the yt-dlp program |
 
-Roots of the newer kinds: `YandexMapsCampaign` (.ymaps), `SupplierPricesCampaign` (.spc), `AiTextCampaign` (.ait), `IndexCheckCampaign` (.ixc), `ProxyCheckCampaign` (.pxc), `DataServicesCampaign` (.dataservice), publishing posts (.psc) and uploading to YouTube (.ytu). Their settings: `../program/choose-campaign.md`.
+Roots of the newer kinds: `YandexMapsCampaign` (.ymaps), `SupplierPricesCampaign` (.spc), `AiTextCampaign` (.ait), `IndexCheckCampaign` (.ixc), `ProxyCheckCampaign` (.pxc), `DataServicesCampaign` (.dataservice), `ContactFormsCampaign` (.cfc), publishing posts (.psc) and uploading to YouTube (.ytu). Their settings: `../program/choose-campaign.md`.
 
 The Telegram kinds read a closed group or channel only when the user's account is already in it (invite link or a link to a message there). Accounts, api keys and login codes are entered by the user in the program; never ask for them in chat.
 
@@ -102,11 +102,11 @@ Good flow with MCP: create the campaign, `start_run` with a limit of 10-20 resul
 
 ## The program window (names to give the user)
 
-Campaign settings window: a search at the top (from 8.0.37), tabs "Общие" (sections Основные, Ошибки и лог, Очередь и история, Уведомления на почту, Описание), "Загрузка" (Основные, Стандартный загрузчик, Браузер, Плагин загрузки, User agent, Прокси, VPN, Замены после загрузки), "Сценарий браузера" when the browser is on, "Навигация" (Стартовые URL, Обход, Сбор ссылок, Фильтр ссылок, Дополнительно), "Сбор данных" (Страницы для сбора данных, Диапазоны сбора, Замены после сбора), "Поля данных" (the fields, below them "URL для теста" and "Тест"), "Экспорт" (Форматы, Google Документы, Excel, Свой формат, MySQL, WordPress, Плагины и следующая кампания). Areas of a page are called "диапазоны", as in Datacol 7.
+Campaign settings window: a search at the top (from 8.0.37), tabs "Общие" (sections Основные, Ошибки и лог, Очередь и история, Уведомления на почту, Описание), "Загрузка" (Основные, Стандартный загрузчик, Браузер, Плагин загрузки, User agent, Прокси, VPN, Замены после загрузки), "Сценарий браузера" when the browser is on, "Навигация" (Стартовые URL, Обход, Сбор ссылок, Фильтр ссылок, Дополнительно), "Сбор данных" (Страницы для сбора данных, Диапазоны сбора, Замены после сбора), "Поля данных" (the fields, below them "URL для теста" and "Тест"), "Экспорт" (Форматы, Google Документы, Excel, Свой формат, MySQL, WordPress, Веб-адрес, Плагины и следующая кампания). Areas of a page are called "диапазоны", as in Datacol 7.
 
 Campaign tree right-click menu: "Импорт кампании...", "Экспорт кампании...", "Скопировать кампании из Datacol 7".
 
-Datacol 8 has a Picker (choose XPath by clicking on the page) and a new campaign wizard. Browser loading uses Edge or Chrome installed on the computer (`loaderSetting/BrowserEngine`: Playwright, PuppeteerSharp, `MyChrome` = "Мой Chrome", the user's Google Chrome in a normal window with a separate Datacol profile, or `ChromeExtension` = "Мой Chrome через расширение", the user's ordinary Chrome through the Datacol extension), not the built-in CefSharp of Datacol 7. In the window both "Мой Chrome" are items of the list "Загрузчик" (from 8.0.36); in the file they are `LoaderType` = `BROWSER` plus `BrowserEngine`. Without Edge or Chrome browser campaigns do not start.
+Datacol 8 has a Picker (choose XPath by clicking on the page) and a new campaign wizard. Browser loading uses Edge or Chrome installed on the computer (`loaderSetting/BrowserEngine`: Playwright, PuppeteerSharp, `MyChrome` = "Мой Chrome", the user's Google Chrome in a normal window with a separate Datacol profile, or `ChromeExtension` = "Мой Chrome через расширение", the user's ordinary Chrome through the Datacol extension), not the built-in CefSharp of Datacol 7. In the window both "Мой Chrome" are items of the list "Загрузчик" (from 8.0.36); in the file they are `LoaderType` = `BROWSER` plus `BrowserEngine`. Without Edge or Chrome browser campaigns do not start. `loaderSetting/PhoneView` = `true` (from 8.0.55): pages open as on an Android phone, the Picker shows the same mobile page.
 
 ## C# plugins in Datacol 8
 

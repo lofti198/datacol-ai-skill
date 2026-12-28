@@ -7,6 +7,7 @@ Offer it when the results of one campaign are the input of another: links -> pag
 In the program: choose the first campaign, in its settings on the right turn on "Затем запустить другую кампанию", then "Какую" (the second campaign) and "Что ей передать" (a column of the first one).
 
 - A parser gets the column as its start pages. Other kinds get it as their input.
+- From 8.0.57 the column "Сайт", if there is one, is offered by itself. In older versions choose it by hand after maps: there is also a column with the link to the map.
 - "Мониторинг цен" and "Данные из текста" can also take the whole table.
 - Links passed as a column: a link without the site (`/product/36`) becomes a full address.
 - Chain on another computer: put all its files into the campaigns folder; from 8.0.37 the next campaign is found by its name even if the subfolders differ.
@@ -25,6 +26,7 @@ Examples:
 | Task | First | Passed | Second |
 |---|---|---|---|
 | Emails of companies of a city | Google Maps or Yandex Maps | the column with the site | `email-parser` sample |
+| Messages to companies of a city | Google Maps or Yandex Maps | the whole table, so that the message can use `%Название%` | Сообщения через формы сайтов (from 8.0.54) |
 | Catalog in two steps | parser that collects product links | the column with the link | parser of the product page |
 | Ads from Telegram as a table | Telegram messages | the column with the text | Данные из текста: "Цена: число", "Город", "Телефон" |
 | Collected news into my channel or blog | parser or Telegram messages | the whole table | Данные из текста ("Текст: перескажи своими словами") -> the whole table -> Публикация постов |
@@ -77,6 +79,24 @@ From 8.0.40, for every campaign kind.
 3. "Google Документы" for articles (`des/ExportGoogleDocs`): `ROWS` = a document per row in a folder with the name of the campaign, `ONE` = one document per run. Template (`des/GoogleDocsTemplate`): `<h1>%Название%</h1>%Описание%`.
 
 The user may move columns and add their own: rows go under their names. Nothing appeared: the reason is in the log, most often the sign-in or the missing tick for files. Excel is saved in any case.
+
+## Results to a web address: CRM, n8n, Make, own site
+
+From 8.0.54, for every campaign kind. "Экспорт" -> "Форматы" -> "Отправить на веб-адрес (API)", below it the section "Веб-адрес".
+
+| Setting | Meaning |
+|---|---|
+| `des/ExportWebAddress` = `true` | on |
+| `des/WebAddressUrl` | the address that takes the data, whole, with `https://`: a webhook of n8n or Make, a script of the site |
+| `des/WebAddressHeader` | only if the address asks for a key: `Authorization: Bearer key` |
+| `des/WebAddressFinish` = `true` | parser only: one more request after all rows, how the run ended. Leave it off if the receiver expects only rows |
+
+- POST with JSON, up to 200 rows in a request: `event` (`rows`), `id`, `run_id`, `seq`, `campaign`, `count`, `rows` (objects: column name -> value). `id` is also in the header `Idempotency-Key`: a repeat has the same one, so the receiver can drop it.
+- The last request (`event` = `finish`): `outcome` (`finished`, `stopped`, `too_many_errors`, `failed`, `interrupted`), `limit_reached`, `batches`, `rows`, `pages_ok`, `pages_failed`.
+- Any answer 2xx means "taken". No answer, 408, 425, 429 or 5xx: three tries at the end of the run, then the rows wait on the computer up to 14 days and go at the next run of the campaign.
+- A redirect to another site is not followed: give the final address. Google Apps Script works.
+- The address and the key are secrets: the user types them in the program, do not ask for them in chat. The log shows only the name of the site.
+- Help in Russian: https://www.web-data-extractor.net/help/otpravka-na-veb-adres
 
 ## Publish what was collected
 

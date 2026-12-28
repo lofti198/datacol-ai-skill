@@ -49,6 +49,7 @@ Used in `FieldReplaces` (one field), `GlobalReplacesAfterDataGather` (all fields
 | `UseCefsharpAsLoader` | `true` = use the built-in Chromium (CefSharp) browser engine. Datacol 7 only: Datacol 8 needs just `LoaderType` = `BROWSER` and takes `BrowserEngine` |
 | `DisableImages`, `DisableJavascript` | Browser options. Keep JS on for modern sites |
 | `ShowBrowserForm` | Show the browser window while parsing (useful for debugging) |
+| `PhoneView` | Datacol 8 from 8.0.55, only with the browser: `true` = pages open as on an Android phone (screen, touch, user agent). The mobile version has other XPaths |
 | `BrowserApplicationWaitTimeout` | Seconds to wait for the browser page |
 | `ConnectTimeout` | Seconds for HTTP connect |
 | `LoadNumber` | Load attempts per page |

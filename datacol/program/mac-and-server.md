@@ -1,6 +1,6 @@
 # Datacol 8 on a Mac, on Linux and on a server
 
-State: 27 December 2026. All are test versions. They are not on the download page: the user asks support for them (https://t.me/datacol_support). Datacol 7 has none of them.
+State: 28 December 2026. All are test versions. They are not on the download page: the user asks support for them (https://t.me/datacol_support). Datacol 7 has none of them.
 
 ## Mac
 
@@ -36,4 +36,5 @@ A console program `datacol8`. The campaign is made on a computer with the window
 - "Couldn't find a valid ICU package": `sudo apt install -y libicu-dev`.
 - Browser campaigns need Google Chrome on the server and run hidden. "Мой Chrome" and the extension do not work there: add `--engine playwright`.
 - Not available on a server: Google sign-in (Sheets, Docs, uploading to YouTube), shared proxy sets and notices of the program window, VPN programs of Windows. Proxies written in the campaign itself work.
+- "Сообщения через формы сайтов" is not for a server: it opens Chrome with a window, and a person sends the forms.
 - Telegram campaigns ask for the login code in the console, so the first run is made by hand.
