@@ -73,7 +73,7 @@ Only official extensions from Anthropic or OpenAI, never third-party copies. If 
 | `des` | Экспорт | Excel / CSV (custom format) / MySQL / WordPress / Telegram, Google Sheets, Google Docs (Datacol 8) / plugin export, file names, FTP upload |
 | `dbs` | Основные / Очередь | Pause between page loads (`Interval`, `IntervalTo`, seconds), limits, retries, valid/invalid page regexes, queue and history behaviour |
 | `dynamicPluginEngineSetting` | Плагины | Campaign-level C# plugins: link processing, pre-export, finish, page load, proxy load |
-| `ThreadNumber`, `WaitingTime` | Основные | Threads; how long the run waits for new links in the queue before it ends (ms). `WaitingTime` is not a pause between requests |
+| `ThreadNumber`, `WaitingTime` | Основные | Threads. `WaitingTime` (ms) matters only up to Datacol 8.0.57: how long the run waits for new links before it ends. From 8.0.58 a run ends right after its last page and the setting is not in the window. It is not a pause between requests |
 
 Details for every important field: `references/par-format.md`. Plugins: `references/plugins.md`. Typical breakages: `references/troubleshooting.md`. A complete working example: `examples/example.par`. Moving from Datacol 7 to Datacol 8 (install, license, campaign transfer, what does not move, DLL plugins as a paid service): `references/migration-dc7-to-dc8.md`.
 

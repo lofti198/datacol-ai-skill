@@ -52,7 +52,7 @@ What the campaign needs when it opens every ad (paths of the settings):
 2. `dbs/HandleHistoryAndQueue` = `true` (remember the pages) and `dbs/StartingUrlAlways` = `true` (open the list every time). Without the second one the next run has nothing to do.
 3. `dns/GatherLinksAreaXPathes`: only the ads themselves, without paid ones on top. `dns/Depth` = `1`, so the run does not walk through the other list pages.
 4. The link of one ad must always look the same, or it will come again as new. If the site adds a changing tail (`?reason=...`, `#...`), cut it: `dns/linkCutStrings` = `href="([^"?]+)`, or `dns/CutAfterSharp` = `true`.
-5. `WaitingTime` = `1000` (how long the run waits for new links before it ends), `des/RuntimeExport` = `true`, `des/ExportTelegram` = `ROWS`. Excel off: its file is written anew by every run and would hold only the last new ads. To keep everything, use the own format with `des/RewriteFile` = `false`: new lines are added to the file.
+5. `des/RuntimeExport` = `true`, `des/ExportTelegram` = `ROWS`. Excel off: its file is written anew by every run and would hold only the last new ads. To keep everything, use the own format with `des/RewriteFile` = `false`: new lines are added to the file.
 
 What the user does:
 1. Connects the bot once: "Программа" -> "Оповещения в Telegram...".

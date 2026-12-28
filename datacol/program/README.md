@@ -10,7 +10,7 @@ Read this folder when the user asks "can Datacol do X", "what should I run for X
 ## The idea in five lines
 
 1. One job is one **campaign**. The campaign tree is on the left, the chosen campaign's input (start pages, search queries, a product table) is in the middle, its main settings are on the right, "Все настройки" opens the rest.
-2. "Запустить" (F5) starts it. The run appears in the table below, its results and log open in a window of their own (from 8.0.40); a double click on the run shows it again, closing it does not stop the campaign. Several campaigns can run at the same time.
+2. "Запустить" (F5) starts it. The run appears in the table below, its results and log open in a window of their own (from 8.0.40); a double click on the run shows it again, closing it does not stop the campaign. Several campaigns can run at the same time. From 8.0.58, with more than one run in the table, "Остановить все" and "Убрать завершенные" are above it; a coloured dot shows the state.
 3. A **site parser** takes data from any site by the user's fields. The **other kinds** do one job each without fields and XPath: maps, Telegram, Instagram, price monitoring, publishing posts and so on.
 4. Results go to Excel by default ("Папка результатов" shows the file). Every kind can also write Google Sheets and Google Docs, CSV or any text format with upload to FTP, MySQL or MS SQL, WordPress, a web address (from 8.0.54), and send results to Telegram (all kinds: from 8.0.40; before that some of these only in the parser).
 5. A campaign can start another one when it ends and hand its results over (a chain), and it can start by itself on a schedule.

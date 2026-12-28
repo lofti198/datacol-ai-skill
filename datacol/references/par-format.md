@@ -37,7 +37,7 @@ Used in `FieldReplaces` (one field), `GlobalReplacesAfterDataGather` (all fields
 
 | Node | Meaning |
 |---|---|
-| `WaitingTime` | How long a free thread waits for new links in the queue, ms (default 5000). When nothing comes, the run ends. Not a pause between requests: that is `dbs/Interval` and `dbs/IntervalTo`, in seconds |
+| `WaitingTime` | How long a free thread waits for new links in the queue, ms (default 5000); when nothing comes, the run ends. Datacol 8 from 8.0.58 ends a run right after its last page, so the setting changes nothing there and is not in the window. Not a pause between requests: that is `dbs/Interval` and `dbs/IntervalTo`, in seconds |
 | `ThreadNumber` | Parallel threads. Lower it (1-3) for sites that block |
 | `settingsFileFullPath` | Filled by Datacol, leave empty |
 
