@@ -148,6 +148,12 @@ From 8.0.60, only for the site parser. "Экспорт" -> "Файл для ма
 
 Columns are found by the names of the fields: Название, Цена, Описание (tags `SAVE`), Фото, Наличие, Остаток, Артикул or Код товара, Бренд, Категория, Штрихкод, URL. Photos must be links: `DownloadFiles` = `false`. Characteristics: one field with `TagsProcessingMode` = `SPECS`. Another name: `des/ShopColumns`, one per line, `column of the shop = field`; a value for all products in quotes, `Status = "active"`. Sample: shop-parsers/rozetka.com.ua-dlya-prom.ua.
 
+## Articles and posts from sources (YouTube -> articles -> blog)
+
+From 8.0.63, campaign kind `ai-write` (file `.aiw`, needs an AI key set by the user in the program). `Sources` or `SourcesFile`; `Mode` = `each` (a text per source), `all` (one text of all), `plan` (a text per line of `Topics`, all sources are sent for every topic). `Fields`: what to write, one per line, `Name: what it should be like`; every line is a result column. `Task`: tone and audience. `OwnFacts` = `true` lets the model add facts, listed in the column "Проверить факты". `TextsLimit` = `1` for a try: the service charges for every text.
+
+Chain: `youtube-subtitles` -> `ai-write` -> `social-posts`, each passes the whole table (`des/FieldToPassAsInputToNextParser` = `*`). The posting campaign finds "Заголовок" and "Пост" by name; for WordPress set `WordPressText` = `%Статья%`. WordPress posts are drafts by default, posts in Telegram, Facebook and Instagram go out at once: run the writing campaign alone first and let the user read the texts.
+
 ## Compare my prices with competitors
 
 1. "Мониторинг цен", paste a table from Excel: product, our price, links of competitors.
