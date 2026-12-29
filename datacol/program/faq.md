@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.63, 29 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.64, 29 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -20,6 +20,7 @@ State: version 8.0.63, 29 December 2026. Answer in the user's language, in one o
 |---|---|
 | Where is my file? | "Папка результатов" at the top of the window. By default Excel files are in "Документы", with the name of the campaign. |
 | Fewer rows than on the site | Look in this order: a limit ("Результатов за запуск", "Страниц за запуск"); "Обязательное поле" on a field that is sometimes empty; a list that loads by scrolling while "Подгружать список прокруткой" is off; the next pages are not among the links; errors 403, 429 and timeouts in the log; pages already in the history. |
+| Some pages did not load, must I run everything again? | No, from 8.0.64: when a run of a site parser has ended, the button "Повторить ошибки (N)" above the log collects only those pages. The rows stay in the window, the first Excel file is not changed, the repeat goes to a file with a number, for example "товары (2).xlsx". The button works while the program is open. For a page that is not on the site (404) a repeat does not help. |
 | The window shows only some rows | It shows the last rows, the file has all of them. The number: "Результатов в окне программы". |
 | Yesterday's file was replaced | Turn on "Добавлять дату и время к имени" ("Экспорт" -> "Excel"). |
 | Postal codes or phones lost zeros or "+" | Fixed in 8.0.37: update the program. |
