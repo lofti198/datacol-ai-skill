@@ -53,7 +53,7 @@ Used in `FieldReplaces` (one field), `GlobalReplacesAfterDataGather` (all fields
 | `BrowserApplicationWaitTimeout` | Seconds to wait for the browser page |
 | `ConnectTimeout` | Seconds for HTTP connect |
 | `LoadNumber` | Load attempts per page |
-| `CachePages`, `CacheFolderPath` | Save loaded pages to a local cache |
+| `CachePages`, `CacheFolderPath` | Save loaded pages to a local cache, `Documents\Datacol_Cache\<site>`; the next run takes them from there. Before 8.0.61 similar addresses (`item?1`, `item/1`) could get each other's page: update, or turn it off |
 | `UserAgents`, `UserAgentUsingOrder` | List of UA strings, `RANDOM` or in order |
 | `HttpHeaders` | Extra request headers |
 | `HttpCodesSuccess` | HTTP codes treated as success besides 200. Careful: adding 403/429 here makes block pages count as normal pages |

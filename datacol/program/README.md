@@ -36,6 +36,6 @@ Read this folder when the user asks "can Datacol do X", "what should I run for X
 | "Папка результатов" | Shows the result file of the chosen run |
 | "Расписание" | Runs by time or interval, also every few seconds |
 | "Программа" | Language, theme, tray, "Предлагать обновления", "Лицензия...", and "Настройки программы...": a window with the sections "Новые кампании", "Ключи AI" (from 8.0.51 also the keys of TMAPI and Apify), "Оповещения в Telegram", "Google Таблицы", "Наборы прокси", "Наборы User-Agent", "Обновления и поддержка". Before 8.0.60 these were items of the menu itself ("Программа" -> "Ключи AI..." and so on) |
-| Settings of a campaign | From 8.0.60 the settings of several campaigns can be open at once, to copy from one to another. While they are open, the campaign is changed only there; do not edit its file then |
+| Settings of a campaign | From 8.0.60 the settings of several campaigns can be open at once, to copy from one to another. While they are open, the campaign is changed only there; do not edit its file then. From 8.0.61 data fields move whole: Ctrl+C in the list of fields of one campaign, Ctrl+V in the list of the other; the right click there also has "Копировать все поля" |
 | Arrow down above the campaign tree | Import a campaign from a file, a `.zip` or a link (from 8.0.46) |
 | Right click on the campaign tree | Copy, import, export, copy campaigns from Datacol 7 |

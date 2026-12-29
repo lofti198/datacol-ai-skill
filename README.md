@@ -7,7 +7,7 @@
 ## Что внутри
 
 - `datacol/SKILL.md` - скилл для Claude Code.
-- `datacol/program/` - что умеет Datacol 8: какую кампанию брать под какую задачу, цепочки кампаний, расписание, Google Таблицы, Telegram и WordPress, что делать, если сайт не пускает, ответы на частые вопросы, версии для Mac и сервера. Сверено с версией 8.0.60.
+- `datacol/program/` - что умеет Datacol 8: какую кампанию брать под какую задачу, цепочки кампаний, расписание, Google Таблицы, Telegram и WordPress, что делать, если сайт не пускает, ответы на частые вопросы, версии для Mac и сервера. Сверено с версией 8.0.61.
 - `datacol/references/` - справочник по полям `.par`, плагинам, типичным поломкам, отличиям Datacol 8 (`datacol8.md`), плагинам Datacol 8 и переносу плагинов Datacol 7 (`plugins-datacol8.md`) и переходу с Datacol 7 (`migration-dc7-to-dc8.md`).
 - `datacol/examples/example.par` и `example.dc8` - примеры рабочих кампаний на демо-магазинах для Datacol 7 и Datacol 8.
 - `PROMPT.md` - все то же одним файлом для любого чат-бота (DeepSeek и другие).
