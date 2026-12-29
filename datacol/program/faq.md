@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.65, 29 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.66, 29 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -35,7 +35,8 @@ State: version 8.0.65, 29 December 2026. Answer in the user's language, in one o
 
 | Question | Answer |
 |---|---|
-| Can I set defaults for all new campaigns? | "Программа" -> "Настройки программы..." -> "Новые кампании": folder for Excel, pauses, repeats and so on. Existing campaigns do not change. |
+| Can I set defaults for all new campaigns? | "Программа" -> "Настройки программы..." -> "Новые кампании": folder for Excel, pauses, repeats and so on. Existing campaigns do not change. From 8.0.66 they can be taken from a ready campaign of the site parser: right click -> "Использовать настройки для новых кампаний..." (loader, pauses, threads, repeats, proxies, e-mail notices, Excel folder; not start URLs, links, fields, scenarios). |
+| How do I move a campaign or a folder to another folder? | From 8.0.66 right click -> "Перенести...", choose the folder. Or drag it with the mouse. |
 | The price stands in two different places | One field, two XPaths: in the Picker "Добавить XPath" or Ctrl+click. The first one that finds a value is used, so the discount price goes first. If the second place is only on another page: open that page in the Picker, then "Добавить XPath" and click (from 8.0.57; before that press "Добавить XPath" first and open the other page after it). |
 | The mobile version of the site is simpler | From 8.0.55 "Открывать страницы как на телефоне" ("Все настройки" -> "Загрузка" -> "Браузер", also in the wizard). Turn it on before choosing the fields: the mobile version has other XPaths. It needs the browser. |
 | What pause should I set? | It depends on the site. If it refuses: 1-2 threads and "Пауза между загрузками" from 3 to 8 seconds. |
