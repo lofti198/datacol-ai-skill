@@ -17,7 +17,7 @@ Everything in `plugins.md` applies: same namespace `DatacolDynamicPluginNS`, cla
 | Plugin (settings window place) | Method | When |
 |---|---|---|
 | Field ("Сбор данных", the field, block "Плагин поля") | `public static string processDataFieldValue(string s, ItemInfo itemInfo, GlobalInfo globalInfo)` | each field value, after cutting and before the global replaces and Trim; `globalInfo.datarow` holds the fields already collected for the row |
-| Links ("Навигация", block "Динамический плагин ссылок (C#)") | `public static List<string> processLinks(List<string> links, ItemInfo itemInfo, GlobalInfo globalInfo)` | the final link list of each page |
+| Links ("Навигация", block "Динамический плагин ссылок (C#)") | `public static List<string> processLinks(List<string> links, ItemInfo itemInfo, GlobalInfo globalInfo)` | the final link list of each page; from 8.0.59 `itemInfo.PageCode` holds the code of that page, so addresses can be built from values that are not links |
 | Before export ("Экспорт") | `public static DataTable preExportData(DataTable dataTable, ItemInfo itemInfo, GlobalInfo globalInfo)` | each export batch; may change rows and columns, Excel and the custom format take the columns from its result |
 | Finish ("Экспорт") | `public static object finishCampaign(DataTable dataTable, ItemInfo itemInfo, GlobalInfo globalInfo)` | once at the end with all rows (an empty table when the campaign exports page by page, as in Datacol 7) |
 | Page loading ("Загрузка", loader type "Динамический плагин") | `public static string loadPage(string url, ItemInfo itemInfo, GlobalInfo globalInfo)` | instead of loading each page; returns the page code |

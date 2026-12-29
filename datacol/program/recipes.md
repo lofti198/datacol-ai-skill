@@ -142,6 +142,12 @@ For a parser with the browser there is a checkbox right in the main settings, "�
 
 One field with an XPath of the whole characteristics block (a table or a list), then in the field settings "Теги" -> "Характеристики: название и значение" (`TagsProcessingMode` = `SPECS`). In Excel every characteristic gets its own column. Before 8.0.41 "Экспортировать по ходу работы" must be off for this; from 8.0.41 Excel is written at the end of the run anyway. Databases and own formats get them as one column. One characteristic of them (from 8.0.44): `%field name: characteristic%`, for example `%Характеристики: Цвет%`, in the own format, SQL, WordPress, a browser scenario and (from 8.0.45) Google Docs; empty if the product does not have it.
 
+## A file that Prom.ua or Shopify imports
+
+From 8.0.59, only for the site parser. "Экспорт" -> "Файл для магазина" (`des/ExportShop` = `PROM` or `SHOPIFY`, `NO` = off). Next to the Excel file appears "<name> - Prom.ua.xlsx" (sheets for products and groups) or "<name> - Shopify.csv" (several files above 14 MB; products come as drafts). The user imports it in the shop.
+
+Columns are found by the names of the fields: Название, Цена, Описание (tags `SAVE`), Фото, Наличие, Остаток, Артикул or Код товара, Бренд, Категория, Штрихкод, URL. Photos must be links: `DownloadFiles` = `false`. Characteristics: one field with `TagsProcessingMode` = `SPECS`. Another name: `des/ShopColumns`, one per line, `column of the shop = field`; a value for all products in quotes, `Status = "active"`. Sample: shop-parsers/rozetka.com.ua-dlya-prom.ua.
+
 ## Compare my prices with competitors
 
 1. "Мониторинг цен", paste a table from Excel: product, our price, links of competitors.
@@ -154,4 +160,4 @@ Postal codes, phones and long codes keep their zeros, "+" and digits (from 8.0.3
 
 ## Move a campaign to another computer
 
-Right click -> "Экспорт кампании...", then "Импорт кампании..." there (or drag the file onto the tree). From 8.0.46: the arrow down above the list of campaigns -> "По ссылке..." takes a campaign from a web address, a `.zip` archive is imported as it is, and a file can be dropped anywhere on the window. If a campaign with this name exists, the new one gets a number, the old one is not touched. A parser can also be exported as `.par` for Datacol 7; the other kinds exist only in Datacol 8.
+Right click -> "Экспорт кампании...", then "Импорт кампании..." there (or drag the file onto the tree). From 8.0.46: the arrow down above the list of campaigns -> "По ссылке..." takes a campaign from a web address, a `.zip` archive is imported as it is, and a file can be dropped anywhere on the window. From 8.0.59 a Content Downloader project (`.cdp`) is imported the same way: links, field names and the borders used in its output template are carried over, borders and template macros that could not be are listed in the campaign description; cookies, proxies and the site scanner have to be set again. If a campaign with this name exists, the new one gets a number, the old one is not touched. A parser can also be exported as `.par` for Datacol 7; the other kinds exist only in Datacol 8.
