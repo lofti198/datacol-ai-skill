@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.57, 28 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.63, 29 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -26,6 +26,7 @@ State: version 8.0.57, 28 December 2026. Answer in the user's language, in one o
 | The program broke off while saving Excel, is the old file lost? | From 8.0.53 no: the new file is written next to the old one and takes its place only when it is complete. |
 | Can it write to Google Sheets? | Yes, from 8.0.40, see `recipes.md`. |
 | What is the program doing now, is it stuck? | From 8.0.54 the bottom of the results window shows the current step and how many seconds it takes. The checkbox "Подробно" at the log writes every step there (all campaign kinds: from 8.0.56). These steps do not go to the log file. |
+| Can it write articles or posts for me? | Yes, from 8.0.63: campaign "Тексты нейросетью" writes them from the user's sources (video subtitles, posts, articles) with the user's own AI key. The service charges for every text: for a try set "Написать первых текстов" to 1. See `recipes.md`. |
 | Can it send results to my site, CRM, n8n or Make? | Yes, from 8.0.54: "Экспорт" -> "Отправить на веб-адрес (API)", see `recipes.md`. |
 | There is no log file | "Все настройки" -> "Общие" -> "Ошибки и лог" -> "Писать лог в файл". Files are in `Документы\Datacol_Logs`; the button "Файл лога" in the results window opens the folder. |
 

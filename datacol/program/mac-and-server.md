@@ -1,6 +1,6 @@
 # Datacol 8 on a Mac, on Linux and on a server
 
-State: 28 December 2026. All are test versions. They are not on the download page: the user asks support for them (https://t.me/datacol_support). Datacol 7 has none of them.
+State: 29 December 2026. All are test versions. They are not on the download page: the user asks support for them (https://t.me/datacol_support). Datacol 7 has none of them.
 
 ## Mac
 
@@ -37,4 +37,5 @@ A console program `datacol8`. The campaign is made on a computer with the window
 - Browser campaigns need Google Chrome on the server and run hidden. "Мой Chrome" and the extension do not work there: add `--engine playwright`.
 - Not available on a server: Google sign-in (Sheets, Docs, uploading to YouTube), shared proxy sets and notices of the program window, VPN programs of Windows. Proxies written in the campaign itself work.
 - "Сообщения через формы сайтов" is not for a server: it opens Chrome with a window, and a person sends the forms.
+- "Тексты нейросетью" (from 8.0.63) work there with the same AI key. "Файл с источниками" and a file with start URLs need a path on the server: a path such as `D:\...` is not found.
 - Telegram campaigns ask for the login code in the console, so the first run is made by hand.
