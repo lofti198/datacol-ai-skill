@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.64, 29 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.65, 29 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -12,7 +12,7 @@ State: version 8.0.64, 29 December 2026. Answer in the user's language, in one o
 | What is "the first 100 rows"? | Without a license the program collects everything, but after 100 result rows values longer than 7 characters are cut and end with `***`. A row is usually one product or one ad. |
 | Values end with `***` | The demo limit, not an error of the campaign. |
 | Windows warns about the installer | It has no digital signature yet: "Подробнее" -> "Выполнить в любом случае". |
-| How do I update? | The program offers it. By hand: "Программа" -> "Настройки программы..." -> "Обновления и поддержка" -> "Проверить обновления". Campaigns and settings stay. |
+| How do I update? | The program offers it. By hand: "Программа" -> "Настройки программы..." -> "Обновления и поддержка" -> "Проверить обновления". From 8.0.65 the answer is shown under the button, then "Установить обновление". Campaigns and settings stay. |
 
 ## Results
 
