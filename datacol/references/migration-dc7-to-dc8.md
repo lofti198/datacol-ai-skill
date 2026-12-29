@@ -13,7 +13,7 @@ Use this file to answer questions about switching from Datacol 7 to Datacol 8. W
 
 1. Installer: https://updates.web-data-extractor.net/datacol8/Datacol8-win-Setup.exe
 2. The installer is not signed yet, so Windows SmartScreen may warn. The user clicks "Подробнее", then "Выполнить в любом случае" (wording as Windows shows it, may differ by Windows version).
-3. Datacol 8 finds new versions itself and asks whether to update; by hand: "Программа" -> "Проверить обновления".
+3. Datacol 8 finds new versions itself and asks whether to update; by hand: "Программа" -> "Настройки программы..." -> "Обновления и поддержка" -> "Проверить обновления".
 4. Campaigns that load pages through a browser need Microsoft Edge or Google Chrome installed. Without them browser campaigns do not start.
 
 Datacol 8 keeps its files apart from Datacol 7, in `%APPDATA%\Datacol8`; campaigns are in `%APPDATA%\Datacol8\Campaigns`.

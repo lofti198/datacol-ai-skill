@@ -12,7 +12,7 @@ State: version 8.0.57, 28 December 2026. Answer in the user's language, in one o
 | What is "the first 100 rows"? | Without a license the program collects everything, but after 100 result rows values longer than 7 characters are cut and end with `***`. A row is usually one product or one ad. |
 | Values end with `***` | The demo limit, not an error of the campaign. |
 | Windows warns about the installer | It has no digital signature yet: "Подробнее" -> "Выполнить в любом случае". |
-| How do I update? | The program offers it. By hand: "Программа" -> "Проверить обновления". Campaigns and settings stay. |
+| How do I update? | The program offers it. By hand: "Программа" -> "Настройки программы..." -> "Обновления и поддержка" -> "Проверить обновления". Campaigns and settings stay. |
 
 ## Results
 
@@ -33,14 +33,14 @@ State: version 8.0.57, 28 December 2026. Answer in the user's language, in one o
 
 | Question | Answer |
 |---|---|
-| Can I set defaults for all new campaigns? | "Программа" -> "Настройки новых кампаний...": folder for Excel, pauses, repeats and so on. Existing campaigns do not change. |
+| Can I set defaults for all new campaigns? | "Программа" -> "Настройки программы..." -> "Новые кампании": folder for Excel, pauses, repeats and so on. Existing campaigns do not change. |
 | The price stands in two different places | One field, two XPaths: in the Picker "Добавить XPath" or Ctrl+click. The first one that finds a value is used, so the discount price goes first. If the second place is only on another page: open that page in the Picker, then "Добавить XPath" and click (from 8.0.57; before that press "Добавить XPath" first and open the other page after it). |
 | The mobile version of the site is simpler | From 8.0.55 "Открывать страницы как на телефоне" ("Все настройки" -> "Загрузка" -> "Браузер", also in the wizard). Turn it on before choosing the fields: the mobile version has other XPaths. It needs the browser. |
 | What pause should I set? | It depends on the site. If it refuses: 1-2 threads and "Пауза между загрузками" from 3 to 8 seconds. |
 | Move replaces from one field to another | In the replaces of the field there are "Импорт из файла..." and "Экспорт в файл..."; the whole field is copied with "Копировать" next to the list of fields (from 8.0.38). |
 | I cannot find a setting | The search at the top of the settings window (from 8.0.37). The arrow next to "Все настройки" leads straight to a section (from 8.0.41). |
 | What does a setting mean? | The "?" sign next to its name (from 8.0.50): a short hint, "Подробнее" opens the help. The help is in Russian, so the English and German windows show the hint without the link. |
-| A ready campaign stopped collecting | "Программа" -> "Проверить обновления": from 8.0.52 repaired ready campaigns come from the server without a new version. The user's start pages and export stay. A campaign with changed fields is not updated: take a fresh copy of the ready one. |
+| A ready campaign stopped collecting | "Программа" -> "Настройки программы..." -> "Обновления и поддержка" -> "Проверить обновления": from 8.0.52 repaired ready campaigns come from the server without a new version. The user's start pages and export stay. A campaign with changed fields is not updated: take a fresh copy of the ready one. |
 | Where do I get the Chrome extension? | It is already on the computer with the program, nothing to download: choose the browser "Мой Chrome через расширение", "Подключить расширение", and follow the steps of the window. From 8.0.53 it shows the path to the folder. Steps with pictures: https://www.web-data-extractor.net/datacol-8/rasshirenie-chrome |
 | I was sent a campaign, how do I open it? | Drop the file or the `.zip` archive anywhere on the window. If it is a link: the arrow down above the list of campaigns -> "По ссылке..." (from 8.0.46). |
 | "Мой Chrome через расширение": the tab opens, but the page is not collected | Another extension may show its own panel on this site: Chrome then takes Datacol off the page. Turn such extensions off while collecting (`chrome://extensions`), or choose the browser "Мой Chrome": it has a separate profile. From 8.0.48 the log says so itself. |

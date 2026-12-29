@@ -55,7 +55,7 @@ What the campaign needs when it opens every ad (paths of the settings):
 5. `des/RuntimeExport` = `true`, `des/ExportTelegram` = `ROWS`. Excel off: its file is written anew by every run and would hold only the last new ads. To keep everything, use the own format with `des/RewriteFile` = `false`: new lines are added to the file.
 
 What the user does:
-1. Connects the bot once: "Программа" -> "Оповещения в Telegram...".
+1. Connects the bot once: "Программа" -> "Настройки программы..." -> "Оповещения в Telegram".
 2. "Расписание" -> "Добавить" -> "По интервалу", for example 10 seconds. The program must stay open. The MCP tools cannot make a schedule, the user does it in the window.
 
 The first run sends what is already on the page (20 messages and a file with the rest). A site may refuse such frequent requests: then a minute or more between the runs. When the interval is under 10 minutes, the program does not send a notice about every start and end, and tells about a problem once an hour.
@@ -64,7 +64,7 @@ Test through MCP or by hand: run it twice in a row. The second run must give onl
 
 ## Results and notices in Telegram
 
-One bot of the user for the whole program: "Программа" -> "Оповещения в Telegram...", the token from @BotFather, then "Подключить" and Start in Telegram. The user types the token in the program; never ask for it in chat.
+One bot of the user for the whole program: "Программа" -> "Настройки программы..." -> "Оповещения в Telegram", the token from @BotFather, then "Подключить" and Start in Telegram. The user types the token in the program; never ask for it in chat.
 
 - **Notices:** the end of a run, problems, starts by schedule; each has its own checkbox in that window.
 - **Results:** in the campaign settings "Экспорт" -> "Форматы" -> "Telegram": "Файлом Excel" or "Строками в сообщениях" (`des/ExportTelegram` = `NO`, `FILE`, `ROWS`). With rows, the first 20 of a run come as messages and the rest as one file. Other campaign kinds have the same setting next to "Выгружать в Excel" (`ExportTelegram`). "Подключить группу" in the bot window sends everything to a group, so the whole team sees it.
@@ -74,7 +74,7 @@ One bot of the user for the whole program: "Программа" -> "Оповещ
 
 From 8.0.40, for every campaign kind.
 
-1. The user signs in once: "Программа" -> "Google Таблицы..." -> "Войти в Google", and ticks the access to files. Datacol sees only the files it works with itself. The agent cannot do this step.
+1. The user signs in once: "Программа" -> "Настройки программы..." -> "Google Таблицы" -> "Войти в Google", and ticks the access to files. Datacol sees only the files it works with itself. The agent cannot do this step.
 2. "Экспорт" -> "Google Таблицы": "Добавлять строки в конец" or "Заменять все строки" (`des/ExportGoogleSheets` = `APPEND` or `REPLACE`; in other kinds `ExportGoogleSheets`). The program makes the table itself at the first run and then writes into the same one; the link is in the log.
 3. "Google Документы" for articles (`des/ExportGoogleDocs`): `ROWS` = a document per row in a folder with the name of the campaign, `ONE` = one document per run. Template (`des/GoogleDocsTemplate`): `<h1>%Название%</h1>%Описание%`.
 
@@ -102,10 +102,10 @@ From 8.0.54, for every campaign kind. "Экспорт" -> "Форматы" -> "�
 
 Kind "Публикация постов" (from 8.0.35, WordPress from 8.0.41). It takes a table with "Текст" and "Картинка" or the results of the previous campaign.
 
-- **Telegram:** the bot of the program ("Программа" -> "Оповещения в Telegram...") must be an administrator of the channel; `TelegramChannel` = `@name`.
+- **Telegram:** the bot of the program ("Программа" -> "Настройки программы..." -> "Оповещения в Telegram") must be an administrator of the channel; `TelegramChannel` = `@name`.
 - **WordPress:** the user makes an application password in the blog ("Пользователи" -> "Профиль" -> "Пароли приложений") and types it in the settings tab "WordPress". Title, text, categories and tags can use columns: `%Название%`. Pictures go into the media library. "Черновик" is on at first.
 - **Facebook, Instagram:** through Chrome where the user is signed in. The sites do not allow automatic actions and may restrict the account.
-- **No picture of its own** (from 8.0.43): "Подобрать картинку по словам" (`PictureWords`), for example `%Название%` or just `кофе`. One photo per post from the free photo bank Pexels, its author is named in the post. It needs the user's own free Pexels key: "Программа" -> "Ключи AI...", row "Pexels, фото к постам". Empty = no search. Nothing found: the post goes out without a picture (not to Instagram, which needs one). It does not download pictures in bulk: the rules of Pexels forbid it.
+- **No picture of its own** (from 8.0.43): "Подобрать картинку по словам" (`PictureWords`), for example `%Название%` or just `кофе`. One photo per post from the free photo bank Pexels, its author is named in the post. It needs the user's own free Pexels key: "Программа" -> "Настройки программы..." -> "Ключи AI", row "Pexels, фото к постам". Empty = no search. Nothing found: the post goes out without a picture (not to Instagram, which needs one). It does not download pictures in bulk: the rules of Pexels forbid it.
 - `MaxPosts` per run, the rest goes out in the next runs, nothing twice. With the schedule this gives several posts a day.
 - "Показать мне перед публикацией" asks about each post. Unattended publishing by schedule needs it off: only the user decides that, after a few posts they have seen.
 
@@ -141,6 +141,12 @@ For a parser with the browser there is a checkbox right in the main settings, "�
 ## Characteristics of a product, each in its own column
 
 One field with an XPath of the whole characteristics block (a table or a list), then in the field settings "Теги" -> "Характеристики: название и значение" (`TagsProcessingMode` = `SPECS`). In Excel every characteristic gets its own column. Before 8.0.41 "Экспортировать по ходу работы" must be off for this; from 8.0.41 Excel is written at the end of the run anyway. Databases and own formats get them as one column. One characteristic of them (from 8.0.44): `%field name: characteristic%`, for example `%Характеристики: Цвет%`, in the own format, SQL, WordPress, a browser scenario and (from 8.0.45) Google Docs; empty if the product does not have it.
+
+## A file that Prom.ua or Shopify imports
+
+From 8.0.60, only for the site parser. "Экспорт" -> "Файл для магазина" (`des/ExportShop` = `PROM` or `SHOPIFY`, `NO` = off). Next to the Excel file appears "<name> - Prom.ua.xlsx" (sheets for products and groups) or "<name> - Shopify.csv" (several files above 14 MB; products come as drafts). The user imports it in the shop.
+
+Columns are found by the names of the fields: Название, Цена, Описание (tags `SAVE`), Фото, Наличие, Остаток, Артикул or Код товара, Бренд, Категория, Штрихкод, URL. Photos must be links: `DownloadFiles` = `false`. Characteristics: one field with `TagsProcessingMode` = `SPECS`. Another name: `des/ShopColumns`, one per line, `column of the shop = field`; a value for all products in quotes, `Status = "active"`. Sample: shop-parsers/rozetka.com.ua-dlya-prom.ua.
 
 ## Compare my prices with competitors
 
