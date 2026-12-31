@@ -11,7 +11,7 @@ In the program: choose the first campaign, in its settings on the right turn on 
 - "Мониторинг цен" and "Данные из текста" can also take the whole table.
 - Links passed as a column: a link without the site (`/product/36`) becomes a full address.
 - Chain on another computer: put all its files into the campaigns folder; from 8.0.37 the next campaign is found by its name even if the subfolders differ.
-- It is possible to pass nothing and only start the next campaign. "Цены поставщиков для JTL-Wawi" takes only that.
+- It is possible to pass nothing and only start the next campaign. "Сравнение прайсов поставщиков" took only that before 8.0.68; now it also takes a whole table as one more price list.
 - The file of the second campaign keeps its own input; the passed data is used for this run only.
 - The next campaign does not start if the user stopped the first one or it ended with an error.
 - A chain can be longer: the second campaign has its own "Затем запустить". A campaign runs once in a chain, so a circle ends by itself.
@@ -152,7 +152,7 @@ Columns are found by the names of the fields: Название, Цена, Опи
 
 From 8.0.63, campaign kind `ai-write` (file `.aiw`, needs an AI key set by the user in the program). `Sources` or `SourcesFile`; `Mode` = `each` (a text per source), `all` (one text of all), `plan` (a text per line of `Topics`, all sources are sent for every topic). `Fields`: what to write, one per line, `Name: what it should be like`; every line is a result column. `Task`: tone and audience. `OwnFacts` = `true` lets the model add facts, listed in the column "Проверить факты". `TextsLimit` = `1` for a try: the service charges for every text.
 
-Chain: `youtube-subtitles` -> `ai-write` -> `social-posts`, each passes the whole table (`des/FieldToPassAsInputToNextParser` = `*`). The posting campaign finds "Заголовок" and "Пост" by name; for WordPress set `WordPressText` = `%Статья%`. WordPress posts are drafts by default, posts in Telegram, Facebook and Instagram go out at once: run the writing campaign alone first and let the user read the texts.
+Chain: `youtube-subtitles` -> `ai-write` -> `social-posts`, each passes the whole table (`des/FieldToPassAsInputToNextParser` = `*`). The posting campaign finds "Заголовок" and "Пост" by name; for WordPress set `WordPressText` = `%Статья%`. From 8.0.68 a column "Пост для Telegram", "Пост для Facebook" or "Пост для Instagram" (add it to `Fields`) is the text for that network, the others get the usual post. WordPress posts are drafts by default, posts in Telegram, Facebook and Instagram go out at once: run the writing campaign alone first and let the user read the texts.
 
 ## Compare my prices with competitors
 
