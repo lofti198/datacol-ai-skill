@@ -96,7 +96,7 @@ Other action and condition types exist (click, input, wait for element). Build t
 |---|---|
 | `StartingUrlsList` | Start URLs |
 | `GetStartingUrlsFromFileOrList` | `UrlFromList` or from file (`StartingUrlsFilePath`) |
-| `GenerateStartingUrls`, `StartingUrlsUseFormula`, `FormulaForStaringUrlGeneration` | Generate start URLs by formula (page numbers, search terms) |
+| `GenerateStartingUrls`, `StartingUrlsUseFormula`, `FormulaForStaringUrlGeneration` | Generate start URLs by formula (page numbers, search terms). With `GenerateStartingUrls` on, `{1,5}` in a start URL gives 1 to 5, `{0,100,20}` counts by 20; only Datacol 8, from 8.0.68: `{а-я}`, `{a-z}` or a part such as `{а-г}` gives an address per letter |
 | `Depth` | Link depth from start pages |
 | `PageUrlToGatherLinksFromMatchRules`, `PageCodeToGatherLinksFromMatchRules` | On which pages (by URL / by page code) to collect links |
 | `GatherLinksMode` | `all`, `IN` (same site only), `OUT` (other sites), `notcollect`; small or capital letters do not matter |

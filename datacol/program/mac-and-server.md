@@ -38,4 +38,5 @@ A console program `datacol8`. The campaign is made on a computer with the window
 - Not available on a server: Google sign-in (Sheets, Docs, uploading to YouTube), shared proxy sets and notices of the program window, VPN programs of Windows. Proxies written in the campaign itself work.
 - "Сообщения через формы сайтов" is not for a server: it opens Chrome with a window, and a person sends the forms.
 - "Тексты нейросетью" (from 8.0.63) work there with the same AI key. "Файл с источниками" and a file with start URLs need a path on the server: a path such as `D:\...` is not found.
+- "Сравнение прайсов поставщиков" works there too, no browser needed: put the price list and the export of the shop on the server and give their paths there. The Excel file, the import file and the history of the price lists (from 8.0.68) go to `~/Datacol`.
 - Telegram campaigns ask for the login code in the console, so the first run is made by hand.
