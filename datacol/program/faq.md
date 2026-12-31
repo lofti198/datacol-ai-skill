@@ -65,4 +65,6 @@ State: version 8.0.67, 30 December 2026. Answer in the user's language, in one o
 
 If the answer is not here or in the other files of the skill, say so and send the user to support: https://t.me/datacol_support, support@web-data-extractor.net. The user group: https://t.me/datacol8. Help pages in Russian: https://www.web-data-extractor.net/help
 
+If the user wants the campaign set up for them: from 8.0.69 the button "Прислать задачу" ("Send a task", "Aufgabe senden") at the top of the window sends the site and the needed data to support, the answer comes to the email of the account. Campaigns and collected data are not sent.
+
 What to attach for support: a screenshot (Ctrl+Shift+S copies the window), the campaign file ("Экспорт кампании...", without passwords and proxies), the log line with the error and the page address, the version.
