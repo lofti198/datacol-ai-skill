@@ -136,7 +136,7 @@ Other action and condition types exist (click, input, wait for element). Build t
 | `FieldNecessary` | `true`: row is dropped if the field is empty. Use only for 1-2 key fields (name, URL) |
 | `ValueNotEmpty`, `ValueMatchRules` | Value checks |
 | `DefaultValue` | Value when nothing is found |
-| `DownloadFiles`, `DownloadableExtensions`, `DownloadFolder`, `ReturnValue` | Download images/files found in the field; return full URL or local path (`FULL_VALUE`, `VIRTUAL_PATH`) |
+| `DownloadFiles`, `DownloadableExtensions`, `DownloadFolder`, `ReturnValue` | Download images/files found in the field; return full URL or local path (`FULL_VALUE`, `VIRTUAL_PATH`, `LOCAL_PATH`, `REMOTE_PATH`). From 8.0.70 the value may be just the address of a document (PDF, archive); before that only of a picture, other files needed `href="..."` in the value. A folder per product: `DownloadFileFolderGenerationMode` = `FORMULA`, `DownloadGenerationFileFolderFormula` = `%Name%` (fields to the left) |
 | `fieldDynamicPluginEngineSetting` | C# plugin for this field (`processDataFieldValue`) |
 
 ## des (export)

@@ -1,6 +1,6 @@
 # Questions users ask, with checked answers
 
-State: version 8.0.69, 31 December 2026. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
+State: version 8.0.70, 1 January 2027. Answer in the user's language, in one or two plain sentences, then the click path. The version number is at the bottom of the program window.
 
 ## License and sign-in
 
@@ -64,6 +64,8 @@ State: version 8.0.69, 31 December 2026. Answer in the user's language, in one o
 | Price, currency, ways to pay | The page https://www.web-data-extractor.net/buy; questions about payment go to support. Do not name prices yourself. |
 
 If the answer is not here or in the other files of the skill, say so and send the user to support: https://t.me/datacol_support, support@web-data-extractor.net. The user group: https://t.me/datacol8. Help pages in Russian: https://www.web-data-extractor.net/help
+
+The icon of the results window (title and taskbar, from 8.0.70): triangle = running, two bars = paused or waits for the person, square = stopped or finished.
 
 If the user wants the campaign set up for them: from 8.0.69 the button "Прислать задачу" ("Send a task", "Aufgabe senden") at the top of the window sends the site and the needed data to support, the answer comes to the email of the account. Campaigns and collected data are not sent.
 
