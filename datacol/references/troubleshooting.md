@@ -46,7 +46,7 @@ Symptoms: empty fields everywhere, HTTP 403/429 in the log, the saved page code 
 
 ## Garbled text
 
-Set `LoaderEncoding` (for example `windows-1251` or `utf-8`). For CSV export check `SaveWin1251` (Excel on Russian Windows opens cp1251 CSV correctly, UTF-8 without BOM shows garbage).
+Update to 8.0.71 first: it takes the encoding named by the page. If that does not help, set `LoaderEncoding` (for example `windows-1251` or `utf-8`). For CSV export check `SaveWin1251` (Excel on Russian Windows opens cp1251 CSV correctly, UTF-8 without BOM shows garbage).
 
 ## Plugin does not compile
 

@@ -62,7 +62,7 @@ Used in `FieldReplaces` (one field), `GlobalReplacesAfterDataGather` (all fields
 | `UseProxy`, `ProxySourceOption`, `ProxyList`, `ProxyFilePath`, `GetProxyMode` | Proxies. List format one per line, usually `host:port` or `host:port:login:password` |
 | `RunScenario`, `ScenarioBlockList` | Browser scenario: scroll, click, wait, type. See below |
 | `AfterLoadGlobalReplaces` | Replaces applied to the raw page code right after loading |
-| `LoaderEncoding` | Force page encoding if text is garbled |
+| `LoaderEncoding` | Force page encoding if text is garbled. From 8.0.71 the encoding named by the page itself wins over a missing or ISO-8859-1 server header, so update first |
 | `LoaderDynamicPluginEngineSetting` | Plugins used by the loader (same five as campaign level) |
 
 ### Browser scenario block
@@ -95,7 +95,7 @@ Other action and condition types exist (click, input, wait for element). Build t
 | Node | Meaning |
 |---|---|
 | `StartingUrlsList` | Start URLs |
-| `GetStartingUrlsFromFileOrList` | `UrlFromList` or from file (`StartingUrlsFilePath`) |
+| `GetStartingUrlsFromFileOrList` | `UrlFromList` or from file (`StartingUrlsFilePath`). Ranges `{1,5}` and the formula work only with the list; from 8.0.71 the window hides them for a file and the log warns about a range in the file |
 | `GenerateStartingUrls`, `StartingUrlsUseFormula`, `FormulaForStaringUrlGeneration` | Generate start URLs by formula (page numbers, search terms). With `GenerateStartingUrls` on, `{1,5}` in a start URL gives 1 to 5, `{0,100,20}` counts by 20; only Datacol 8, from 8.0.68: `{а-я}`, `{a-z}` or a part such as `{а-г}` gives an address per letter |
 | `Depth` | Link depth from start pages |
 | `PageUrlToGatherLinksFromMatchRules`, `PageCodeToGatherLinksFromMatchRules` | On which pages (by URL / by page code) to collect links |
