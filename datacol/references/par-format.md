@@ -95,7 +95,7 @@ Other action and condition types exist (click, input, wait for element). Build t
 | Node | Meaning |
 |---|---|
 | `StartingUrlsList` | Start URLs |
-| `GetStartingUrlsFromFileOrList` | `UrlFromList` or from file (`StartingUrlsFilePath`). Ranges `{1,5}` and the formula work only with the list; from 8.0.71 the window hides them for a file and the log warns about a range in the file |
+| `GetStartingUrlsFromFileOrList` | `UrlFromList` or from file (`StartingUrlsFilePath`). Ranges `{1,5}` and the formula work only with the list; from 8.0.71 the window hides them for a file (from 8.0.72 the list too; "Показать список" next to the file shows its addresses) and the log warns about a range in the file |
 | `GenerateStartingUrls`, `StartingUrlsUseFormula`, `FormulaForStaringUrlGeneration` | Generate start URLs by formula (page numbers, search terms). With `GenerateStartingUrls` on, `{1,5}` in a start URL gives 1 to 5, `{0,100,20}` counts by 20; only Datacol 8, from 8.0.68: `{а-я}`, `{a-z}` or a part such as `{а-г}` gives an address per letter |
 | `Depth` | Link depth from start pages |
 | `PageUrlToGatherLinksFromMatchRules`, `PageCodeToGatherLinksFromMatchRules` | On which pages (by URL / by page code) to collect links |
@@ -144,7 +144,7 @@ Other action and condition types exist (click, input, wait for element). Build t
 | Node | Meaning |
 |---|---|
 | `ExportExcel`, `ExcelFilenameGenerationFormula`, `ExcelSaveFolder` | Excel export |
-| `ExportCustom`, `CustomFormatGenerationFormula`, `CustomFormatFilenameGenerationFormula`, `SaveWin1251` | Text export by template (CSV, XML, anything). `<PUTONCE>header</PUTONCE>` is written once; `%field name%` is replaced with values; `<DC_CRREP>` is a line break |
+| `ExportCustom`, `CustomFormatGenerationFormula`, `CustomFormatFilenameGenerationFormula`, `SaveWin1251` | Text export by template (CSV, XML, anything). `<PUTONCE>header</PUTONCE>` is written once; `%field name%` is replaced with values; `<DC_CRREP>` is a line break (before 8.0.72 a tag typed by hand, without a real line break after it, made the rows run together) |
 | `CustomFormatFileFtpUpload`, `FtpServer`... | Upload the file to FTP |
 | `ExportMySQL`, `ExportWP`, `ExportPlugin` | Database, WordPress, plugin export |
 | `RuntimeExport` | Export rows during the run, not only at the end |
